@@ -63,7 +63,7 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
   dressCode: "",
   venue: "Paradise inn bolgoda ( Garden Hall )",
   venueAddress: "Paradise inn bolgoda",
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=Paradise+inn+bolgoda",
+  mapUrl: "https://maps.app.goo.gl/KUgCGAHf21cGdgHv7",
   heroImage: "/golden-splendor/hero.webp",
   storyPhoto1: "/golden-splendor/story.webp",
   introVideoUrl: "/golden-splendor/envelope-open.mp4",

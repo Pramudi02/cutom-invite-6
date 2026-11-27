@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { MapPin, Navigation, Copy, Check, Compass } from "lucide-react";
+import { MapPin, Navigation, Copy, Check } from "lucide-react";
 
 export type VenueMapTheme = "gold" | "noir" | "velvet" | "sapphire" | "crimson" | "rose";
 
-const DEFAULT_MAP_URL = "https://maps.app.goo.gl/r5DB5rNSiEspysdL6?g_st=ic";
+const DEFAULT_MAP_URL = "https://maps.app.goo.gl/KUgCGAHf21cGdgHv7";
 
 interface LuxuryVenueMapProps {
   location: string;
@@ -220,7 +220,6 @@ export default function LuxuryVenueMap({
 
   const encodedLocation = encodeURIComponent(location || "Paradise inn bolgoda");
   const googleMapsUrl = mapUrl || DEFAULT_MAP_URL;
-  const appleMapsUrl = `https://maps.apple.com/?q=${encodedLocation}`;
   const embedUrl = `https://maps.google.com/maps?q=${encodedLocation}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 
   const handleCopy = async () => {
@@ -384,20 +383,6 @@ export default function LuxuryVenueMap({
             </>
           )}
         </button>
-
-        {/* Apple Maps Link */}
-        <a
-          href={appleMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-3 text-[11px] font-medium tracking-wide transition-all duration-300 hover:opacity-100 opacity-75"
-          style={{
-            color: t.subtitleColor,
-          }}
-        >
-          <Compass className="h-3.5 w-3.5 shrink-0" />
-          <span>Apple Maps</span>
-        </a>
       </div>
     </div>
   );
