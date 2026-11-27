@@ -7,7 +7,7 @@ import React, { useState, useEffect } from "react";
 import { Clock, MapPin, Calendar, Send, Volume2, VolumeX, X } from "lucide-react";
 import GuestPersonalization, { type PersonalizedGuestProps } from "./GuestPersonalization";
 import LuxuryVenueMap from "./LuxuryVenueMap";
-import FeaturedWeddingSchedule from "./FeaturedWeddingSchedule";
+// import FeaturedWeddingSchedule from "./FeaturedWeddingSchedule";
 
 interface WeddingEvent {
   title: string;
@@ -588,13 +588,13 @@ export default function GoldenSplendor({
         </div>
       </section>
 
-      {/* Schedule is independent of the date/venue cards and uses the admin event list. */}
-      <FeaturedWeddingSchedule
+      {/* Schedule of Events commented out as requested */}
+      {/* <FeaturedWeddingSchedule
         events={config.events}
         theme="gold"
         headingFont={FONT_HEAD}
         isCustomerContent={config.contentMode === "customer"}
-      />
+      /> */}
 
       {/* When & Where Section */}
       <section id="when-and-where" className="py-16 sm:py-20 px-4 relative z-10">
