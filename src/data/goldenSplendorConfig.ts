@@ -89,16 +89,6 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
     },
     {
       year: "",
-      title: "The Proposal",
-      desc: "Under a sky full of stars, one quiet question changed everything: forever, yes.",
-    },
-    {
-      year: "",
-      title: "Building a Life",
-      desc: "From a first home to countless little adventures, we built a whole world of our own.",
-    },
-    {
-      year: "",
       title: "Forever Begins",
       desc: "Surrounded by the people we love most, we joyfully begin our happily ever after.",
     },
