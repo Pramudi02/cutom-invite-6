@@ -144,16 +144,17 @@ export default function GoldenSplendor({
   const showHeroImage = showCouplePhoto !== undefined ? showCouplePhoto : Boolean(config.heroImage);
   const formattedRsvpDeadline = formatRsvpDeadline(config.rsvpDeadline);
 
-  const primaryEvent = config.events.find((event) => /homecoming|wedding|reception/i.test(event.title)) || config.events[0];
+  const primaryEvent = config.events.find((event) => /homecoming|wedding|reception|poruwa/i.test(event.title)) || config.events[0];
   const weddingDay = Number(formatInvitationDate(config.weddingDate, { day: "numeric" }));
   const weddingWeekday = formatInvitationDate(config.weddingDate, { weekday: "long" }, config.timeLabel).toUpperCase();
   const weddingDateLabel = weddingDay
     ? `${weddingDay}${getOrdinalSuffix(weddingDay)} ${formatInvitationDate(config.weddingDate, { month: "long" })} ${formatInvitationDate(config.weddingDate, { year: "numeric" })}`
     : config.timeLabel;
-  const weddingTime = formatInvitationDate(config.weddingDate, { hour: "numeric", minute: "2-digit", hour12: true }, primaryEvent?.time || "10:00 AM");
+  const weddingTime = formatInvitationDate(config.weddingDate, { hour: "numeric", minute: "2-digit", hour12: true }, primaryEvent?.time || "5:00 PM");
   const eventLocation = config.contentMode === "customer"
     ? (config.venueAddress?.trim() || config.venue?.trim() || primaryEvent?.location?.trim() || "")
-    : (primaryEvent?.location || "Earl's Regency Hotel, Kandy");
+    : (config.venue?.trim() || primaryEvent?.location || "Paradise inn bolgoda ( Garden Hall )");
+  const mapSearchLocation = config.venueAddress?.trim() || eventLocation;
 
   const parsedWeddingDate = parseInvitationDate(config.weddingDate) || new Date();
   const toCalendarDate = (date: Date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -161,7 +162,7 @@ export default function GoldenSplendor({
   const calendarEndDate = new Date(parsedWeddingDate);
   calendarEndDate.setHours(calendarEndDate.getHours() + 5);
   const calendarEnd = toCalendarDate(calendarEndDate);
-  const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${config.coupleNames?.[0] || "Shehan"} & ${config.coupleNames?.[1] || "Shalini"} Golden Wedding Celebration`)}&dates=${calendarStart}/${calendarEnd}&details=${encodeURIComponent(config.coupleSubtitles?.join(" & ") || "")}&location=${encodeURIComponent(eventLocation)}&ctz=Asia%2FColombo`;
+  const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${config.coupleNames?.[0] || "Ashen"} & ${config.coupleNames?.[1] || "Dulangi"} ${primaryEvent?.title || "Wedding Celebration"}`)}&dates=${calendarStart}/${calendarEnd}&details=${encodeURIComponent(config.coupleSubtitles?.join(" & ") || "")}&location=${encodeURIComponent(eventLocation)}&ctz=Asia%2FColombo`;
 
   const [bgImage, setBgImage] = useState("/golden-splendor/velvet-web.webp");
 
@@ -313,7 +314,7 @@ export default function GoldenSplendor({
             <div className="my-5 mx-auto flex items-center justify-center">
               <img
                 src={config.heroImage || "/golden-splendor/hero.webp"}
-                alt={`${config.coupleNames?.[0] || "Shehan"} & ${config.coupleNames?.[1] || "Shalini"}`}
+                alt={`${config.coupleNames?.[0] || "Ashen"} & ${config.coupleNames?.[1] || "Dulangi"}`}
                 className="mx-auto w-full max-w-[220px] sm:max-w-[260px] md:max-w-[290px] select-none transition-all duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] object-contain"
                 style={{
                   filter: "drop-shadow(0 20px 32px rgba(80, 50, 15, 0.28))",
@@ -334,7 +335,7 @@ export default function GoldenSplendor({
                 textShadow: "0 2px 14px rgba(60, 42, 16, 0.12)"
               }}
             >
-              {renderAnimatedLetters(config.coupleNames?.[0] || "Shehan", 0.2)}
+              {renderAnimatedLetters(config.coupleNames?.[0] || "Ashen", 0.2)}
             </h1>
             <span
               className="my-1 sm:my-2 inline-block font-normal text-3xl sm:text-4xl md:text-5xl text-[#B8860B] leading-none transition-all duration-700"
@@ -353,7 +354,7 @@ export default function GoldenSplendor({
                 textShadow: "0 2px 14px rgba(60, 42, 16, 0.12)"
               }}
             >
-              {renderAnimatedLetters(config.coupleNames?.[1] || "Shalini", 0.45)}
+              {renderAnimatedLetters(config.coupleNames?.[1] || "Dulangi", 0.45)}
             </h1>
           </div>
 
@@ -667,11 +668,11 @@ export default function GoldenSplendor({
                   <Calendar className="h-5 w-5 text-[#B8860B]" /> {weddingWeekday}, {weddingDateLabel}
                 </p>
                 <p className="flex items-center justify-center gap-2.5 text-base sm:text-lg font-bold text-[#8C6D2A]">
-                  <Clock className="h-5 w-5 text-[#B8860B]" /> {event.time || weddingTime}
+                  <Clock className="h-5 w-5 text-[#B8860B]" /> {weddingTime}
                 </p>
-                {index === 0 && (
+                {index === 0 && config.dressCode?.trim() && !/^(none|not necessary)$/i.test(config.dressCode.trim()) && (
                   <p className="text-base sm:text-lg font-bold text-[#3C2A10]">
-                    Dress code: {config.dressCode?.trim() || "Formal"}
+                    Dress code: {config.dressCode.trim()}
                   </p>
                 )}
               </div>
@@ -699,12 +700,12 @@ export default function GoldenSplendor({
 
           {/* Location with Map Card */}
           <LuxuryVenueMap
-            location={eventLocation}
-            venueTitle="Location & Directions"
+            location={mapSearchLocation}
+            venueTitle={eventLocation}
             dateLabel={weddingDateLabel}
             theme="gold"
             fontHead={FONT_HEAD}
-            mapUrl={config.mapUrl || "https://maps.app.goo.gl/r5DB5rNSiEspysdL6?g_st=ic"}
+            mapUrl={config.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapSearchLocation)}`}
           />
         </div>
       </section>
@@ -834,7 +835,7 @@ export default function GoldenSplendor({
       <footer className="py-12 text-center text-xs tracking-widest border-t relative z-10" style={{ borderColor: "rgba(197, 155, 39, 0.2)", color: "#8C6D2A" }}>
         <p className="uppercase italic" style={{ fontFamily: FONT_SERIF, fontSize: "1.05rem" }}>With love</p>
         <p className="mt-2 font-bold text-[#3C2A10] text-sm tracking-[0.16em] uppercase" style={{ fontFamily: FONT_HEAD }}>
-          {config.coupleNames?.[0] || "Shehan"} &amp; {config.coupleNames?.[1] || "Shalini"}
+          {config.coupleNames?.[0] || "Ashen"} &amp; {config.coupleNames?.[1] || "Dulangi"}
         </p>
       </footer>
     </div>

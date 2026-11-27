@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import GoldenSplendor from "@/components/templates/GoldenSplendor";
 import { normalizeGuestName } from "@/components/templates/GuestPersonalization";
-import { readRsvpAnswers } from "@/components/templates/ExtraRsvpFields";
+import { makeWhatsappRsvpLink, readRsvpAnswers } from "@/components/templates/ExtraRsvpFields";
 import { GOLDEN_SPLENDOR_CONFIG } from "@/data/goldenSplendorConfig";
 
 const INVITATION_TIME_ZONE = "Asia/Colombo";
@@ -381,11 +381,28 @@ function GoldenSplendorPageContent() {
     if (!rsvpStatus || !rsvpGuestName || submitted) return;
 
     const answers = rsvpStatus === "accept" ? readRsvpAnswers(formData, config.rsvpQuestions || []) : {};
+    const guestStatus = rsvpStatus === "accept" ? "Attending" : "Declined";
+    const savedCount = rsvpStatus === "accept" ? guestCount : 0;
+
+    if (config.rsvpDelivery === "whatsapp" && config.rsvpWhatsappNumber) {
+      const whatsappUrl = makeWhatsappRsvpLink(
+        config.rsvpWhatsappNumber,
+        rsvpGuestName,
+        guestStatus,
+        savedCount,
+        config.rsvpQuestions || [],
+        answers,
+      );
+      if (whatsappUrl) {
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
     const newGuest = {
       id: Date.now(),
       name: rsvpGuestName,
-      count: rsvpStatus === "accept" ? guestCount : 0,
-      status: rsvpStatus === "accept" ? "Attending" : "Declined",
+      count: savedCount,
+      status: guestStatus,
       answers,
     };
 

@@ -131,7 +131,17 @@ export default function FeaturedWeddingSchedule({
           </h2>
           <div aria-hidden="true" className="mx-auto mt-5 h-px w-24" style={{ background: palette.accent, opacity: 0.65 }} />
         </div>
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <div
+          className={
+            visibleEvents.length === 1
+              ? "mx-auto grid max-w-xs grid-cols-1 gap-4"
+              : visibleEvents.length === 2
+                ? "mx-auto grid max-w-2xl grid-cols-2 gap-3 sm:gap-5"
+                : visibleEvents.length === 3
+                  ? "mx-auto grid max-w-4xl grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 lg:gap-5"
+                  : "grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5"
+          }
+        >
           {visibleEvents.map((event, index) => {
             const EventIcon = getScheduleIcon(event);
             return (

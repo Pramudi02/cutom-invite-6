@@ -22,9 +22,11 @@ export interface GoldenSplendorConfig {
   musicUrl: string;
   animationType: "particles";
   coupleNames: [string, string];
-  coupleSubtitles: [string, string];
+  coupleSubtitles?: [string, string];
   weddingDate: string;
-  rsvpDeadline: string;
+  rsvpDeadline?: string;
+  rsvpDelivery?: "system" | "whatsapp";
+  rsvpWhatsappNumber?: string;
   timeLabel: string;
   dressCode?: string;
   venue?: string;
@@ -52,12 +54,17 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
   desc: "Regal wedding invitation in champagne ivory, burnished gold, and imperial bronze with cinematic envelope opening.",
   musicUrl: "/music/traditional.mp3",
   animationType: "particles",
-  coupleNames: ["Shehan", "Shalini"],
-  coupleSubtitles: ["Shehan Silva", "Shalini Fernando"],
-  weddingDate: "2027-05-03T10:00:00",
-  rsvpDeadline: "2027-04-17",
-  timeLabel: "Monday, May 3, 2027 at 10:00 AM",
-  dressCode: "Formal",
+  coupleNames: ["Ashen", "Dulangi"],
+  // Temporary placeholder date until the exact event date is provided; start time is 5:00 PM
+  weddingDate: "2027-05-03T17:00:00",
+  rsvpDeadline: "",
+  rsvpDelivery: "whatsapp",
+  rsvpWhatsappNumber: "94768797007",
+  timeLabel: "at 5:00 PM",
+  dressCode: "",
+  venue: "Paradise inn bolgoda ( Garden Hall )",
+  venueAddress: "Paradise inn bolgoda",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Paradise+inn+bolgoda",
   heroImage: "/golden-splendor/hero.webp",
   storyPhoto1: "/golden-splendor/story.webp",
   introVideoUrl: "/golden-splendor/envelope-open.mp4",
@@ -99,28 +106,10 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
   ],
   events: [
     {
-      title: "Wedding Celebration",
-      time: "10:00 AM onwards",
-      location: "Earl's Regency Hotel, Kandy",
-      icon: "reception",
-    },
-    {
-      title: "Photography Session",
-      time: "11:30 AM",
-      location: "Earl's Regency Hotel, Kandy",
-      icon: "camera",
-    },
-    {
-      title: "Wedding Lunch",
-      time: "12:30 PM",
-      location: "Earl's Regency Hotel, Kandy",
-      icon: "utensils",
-    },
-    {
-      title: "Music & Dancing",
-      time: "2:00 PM",
-      location: "Earl's Regency Hotel, Kandy",
-      icon: "music",
+      title: "Poruwa ceremony",
+      time: "5:24 PM",
+      location: "Paradise inn bolgoda ( Garden Hall )",
+      icon: "poruwa",
     },
   ],
   contentMode: "catalogue",

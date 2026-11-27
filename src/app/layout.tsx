@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Shehan & Shalini — Golden Splendor Wedding Invitation",
+  title: "Ashen & Dulangi — Golden Splendor Wedding Invitation",
   description:
-    "You are warmly invited to the wedding celebration of Shehan & Shalini on Monday, May 3, 2027 at Earl's Regency Hotel, Kandy.",
+    "You are warmly invited to the Poruwa ceremony of Ashen & Dulangi at Paradise inn bolgoda ( Garden Hall ).",
   openGraph: {
     type: "website",
-    title: "Shehan & Shalini — Golden Splendor Wedding Invitation",
+    title: "Ashen & Dulangi — Golden Splendor Wedding Invitation",
     description:
-      "A Golden Celebration of Love, Radiance, and New Beginnings. Join us on Monday, May 3, 2027 at Earl's Regency Hotel, Kandy.",
+      "A Golden Celebration of Love, Radiance, and New Beginnings. Join us at Paradise inn bolgoda ( Garden Hall ).",
     images: ["/golden-splendor/hero.webp"],
   },
   icons: {

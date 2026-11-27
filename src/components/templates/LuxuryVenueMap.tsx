@@ -218,7 +218,7 @@ export default function LuxuryVenueMap({
   const [copied, setCopied] = useState(false);
   const t = THEME_STYLES[theme] || THEME_STYLES.gold;
 
-  const encodedLocation = encodeURIComponent(location || "Earl's Regency Hotel, Kandy");
+  const encodedLocation = encodeURIComponent(location || "Paradise inn bolgoda");
   const googleMapsUrl = mapUrl || DEFAULT_MAP_URL;
   const appleMapsUrl = `https://maps.apple.com/?q=${encodedLocation}`;
   const embedUrl = `https://maps.google.com/maps?q=${encodedLocation}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
