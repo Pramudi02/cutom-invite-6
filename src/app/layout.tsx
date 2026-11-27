@@ -1,16 +1,40 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const SITE_URL = "https://kodex-lk-invitations-ashen-dulangi.vercel.app";
+const SEO_IMAGE_URL = `${SITE_URL}/golden-splendor/seo.webp`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Ashen & Dulangi — Golden Splendor Wedding Invitation",
   description:
-    "You are warmly invited to the Poruwa ceremony of Ashen & Dulangi at Paradise inn bolgoda ( Garden Hall ).",
+    "You are warmly invited to the Poruwa ceremony of Ashen & Dulangi on Monday, January 4, 2027 at Paradise inn bolgoda ( Garden Hall ).",
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
   openGraph: {
     type: "website",
+    url: `${SITE_URL}/`,
+    siteName: "Ashen & Dulangi — Wedding Invitation",
     title: "Ashen & Dulangi — Golden Splendor Wedding Invitation",
     description:
-      "A Golden Celebration of Love, Radiance, and New Beginnings. Join us at Paradise inn bolgoda ( Garden Hall ).",
-    images: ["/golden-splendor/hero.webp"],
+      "A Golden Celebration of Love, Radiance, and New Beginnings. Join us on Monday, January 4, 2027 at Paradise inn bolgoda ( Garden Hall ).",
+    images: [
+      {
+        url: SEO_IMAGE_URL,
+        width: 1024,
+        height: 1024,
+        type: "image/webp",
+        alt: "Ashen & Dulangi — Golden Splendor Wedding Invitation",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ashen & Dulangi — Golden Splendor Wedding Invitation",
+    description:
+      "A Golden Celebration of Love, Radiance, and New Beginnings. Join us on Monday, January 4, 2027 at Paradise inn bolgoda ( Garden Hall ).",
+    images: [SEO_IMAGE_URL],
   },
   icons: {
     icon: [
