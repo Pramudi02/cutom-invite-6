@@ -106,7 +106,7 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
   events: [
     {
       title: "Poruwa ceremony",
-      time: "5:00 PM",
+      time: "5:24 PM",
       location: "Paradise inn bolgoda ( Garden Hall )",
       icon: "poruwa",
     },

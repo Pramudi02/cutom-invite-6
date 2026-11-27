@@ -668,7 +668,7 @@ export default function GoldenSplendor({
                   <Calendar className="h-5 w-5 text-[#B8860B]" /> {weddingWeekday}, {weddingDateLabel}
                 </p>
                 <p className="flex items-center justify-center gap-2.5 text-base sm:text-lg font-bold text-[#8C6D2A]">
-                  <Clock className="h-5 w-5 text-[#B8860B]" /> {weddingTime}
+                  <Clock className="h-5 w-5 text-[#B8860B]" /> {event.time || weddingTime}
                 </p>
                 {index === 0 && config.dressCode?.trim() && !/^(none|not necessary)$/i.test(config.dressCode.trim()) && (
                   <p className="text-base sm:text-lg font-bold text-[#3C2A10]">
