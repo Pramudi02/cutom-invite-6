@@ -463,7 +463,7 @@ export default function HomePage() {
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center bg-[#FAF3E3] text-[#8C6514]">
-          Loading Golden Splendor invitation...
+          Loading Wedding invitation...
         </div>
       }
     >
