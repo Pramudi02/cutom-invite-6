@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF3E3;
+  --foreground: #3C2A10;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: #FAF3E3;
+  color: #3C2A10;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Opening Gate */
+.opening-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  transition: opacity 0.7s ease 1.2s, visibility 0s linear 1.9s;
+}
+
+.opening-gate--opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-gate,
+  .opening-gate * {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}
