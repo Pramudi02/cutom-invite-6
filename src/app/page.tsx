@@ -8,7 +8,6 @@ import { makeWhatsappRsvpLink, readRsvpAnswers } from "@/components/templates/Ex
 import { GOLDEN_SPLENDOR_CONFIG } from "@/data/goldenSplendorConfig";
 
 const INVITATION_TIME_ZONE = "Asia/Colombo";
-const RSVP_STORAGE_KEY = "golden_splendor_rsvps";
 
 function normalizeInvitationDate(value: string) {
   const trimmedValue = value.trim();
@@ -307,21 +306,52 @@ function GoldenSplendorOpeningGate({
 function GoldenSplendorPageContent() {
   const searchParams = useSearchParams();
   const guestName = normalizeGuestName(searchParams.get("g") || searchParams.get("guest"));
+  const inviteToken = searchParams.get("t") || "";
   const isEmbed = searchParams.get("embed") === "1";
   const config = GOLDEN_SPLENDOR_CONFIG;
 
+  const [verifiedGuestName, setVerifiedGuestName] = useState(guestName);
   const [invitationOpened, setInvitationOpened] = useState(isEmbed);
   const [animActive, setAnimActive] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [rsvpStatus, setRsvpStatus] = useState<"accept" | "decline" | null>(null);
   const [guestCount, setGuestCount] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [rsvpSubmitting, setRsvpSubmitting] = useState(false);
+  const [rsvpError, setRsvpError] = useState("");
   const [wishName, setWishName] = useState("");
   const [wishMessage, setWishMessage] = useState("");
   const [wishSent, setWishSent] = useState(false);
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setVerifiedGuestName(guestName);
+    if (!inviteToken) return () => {
+      active = false;
+    };
+
+    fetch(`/api/cutom-invite/rsvp?t=${encodeURIComponent(inviteToken)}`, { cache: "no-store" })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) {
+          if (active) setRsvpError(result.error || "This invitation link could not be verified.");
+          return;
+        }
+        if (active && typeof result.name === "string") {
+          setVerifiedGuestName(normalizeGuestName(result.name));
+        }
+      })
+      .catch(() => {
+        if (active) setRsvpError("This invitation could not be verified. Please check your connection and try again.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [guestName, inviteToken]);
 
   useEffect(() => {
     const targetDate = new Date(normalizeInvitationDate(config.weddingDate)).getTime();
@@ -373,48 +403,70 @@ function GoldenSplendorPageContent() {
     }
   };
 
-  const handleRsvpSubmit = (event: React.FormEvent) => {
+  const handleRsvpSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget as HTMLFormElement);
     const submittedGuestName = normalizeGuestName(String(formData.get("guestName") || ""));
-    const rsvpGuestName = guestName || submittedGuestName;
-    if (!rsvpStatus || !rsvpGuestName || submitted) return;
+    const rsvpGuestName = verifiedGuestName || submittedGuestName;
+    if (submitted || rsvpSubmitting) return;
+    if (!inviteToken) {
+      setRsvpError("Please open the personalized invitation link to submit your RSVP.");
+      return;
+    }
+    if (!rsvpStatus) {
+      setRsvpError("Please choose whether you can attend.");
+      return;
+    }
+    if (!rsvpGuestName) {
+      setRsvpError("Please enter your name.");
+      return;
+    }
 
     const answers = rsvpStatus === "accept" ? readRsvpAnswers(formData, config.rsvpQuestions || []) : {};
     const guestStatus = rsvpStatus === "accept" ? "Attending" : "Declined";
     const savedCount = rsvpStatus === "accept" ? guestCount : 0;
-
-    if (config.rsvpDelivery === "whatsapp" && config.rsvpWhatsappNumber) {
-      const whatsappUrl = makeWhatsappRsvpLink(
+    const whatsappUrl = config.rsvpDelivery === "whatsapp" && config.rsvpWhatsappNumber
+      ? makeWhatsappRsvpLink(
         config.rsvpWhatsappNumber,
         rsvpGuestName,
         guestStatus,
         savedCount,
         config.rsvpQuestions || [],
         answers,
-      );
-      if (whatsappUrl) {
-        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-      }
-    }
+      )
+      : null;
+    const whatsappWindow = whatsappUrl ? window.open("about:blank", "_blank") : null;
 
-    const newGuest = {
-      id: Date.now(),
-      name: rsvpGuestName,
-      count: savedCount,
-      status: guestStatus,
-      answers,
-    };
-
+    setRsvpSubmitting(true);
+    setRsvpError("");
     try {
-      const saved = localStorage.getItem(RSVP_STORAGE_KEY);
-      const currentGuests = saved ? JSON.parse(saved) : [];
-      localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify([newGuest, ...currentGuests]));
-    } catch {
-      // Ignore storage quota / private mode errors
+      const response = await fetch("/api/cutom-invite/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          token: inviteToken,
+          status: rsvpStatus === "accept" ? "accepted" : "declined",
+          count: savedCount,
+          answers,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Your RSVP could not be recorded.");
+      }
+
+      setSubmitted(true);
+      if (whatsappUrl) {
+        if (whatsappWindow) whatsappWindow.location.href = whatsappUrl;
+        else window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      }
+    } catch (error) {
+      whatsappWindow?.close();
+      setRsvpError(error instanceof Error ? error.message : "Your RSVP could not be recorded. Please try again.");
+    } finally {
+      setRsvpSubmitting(false);
     }
 
-    setSubmitted(true);
   };
 
   const handleWishSubmit = (event: React.FormEvent) => {
@@ -434,12 +486,14 @@ function GoldenSplendorPageContent() {
 
       <GoldenSplendor
         isEmbed={isEmbed}
-        guestName={guestName}
+        guestName={verifiedGuestName}
         config={config}
         timeLeft={timeLeft}
         wishes={[]}
         rsvpStatus={rsvpStatus}
         setRsvpStatus={setRsvpStatus}
+        rsvpError={rsvpError}
+        rsvpSubmitting={rsvpSubmitting}
         guestCount={guestCount}
         setGuestCount={setGuestCount}
         submitted={submitted}

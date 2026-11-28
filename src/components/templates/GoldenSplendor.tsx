@@ -60,6 +60,8 @@ interface GoldenSplendorProps extends PersonalizedGuestProps {
   wishes: GuestWish[];
   rsvpStatus: "accept" | "decline" | null;
   setRsvpStatus: (status: "accept" | "decline" | null) => void;
+  rsvpError: string;
+  rsvpSubmitting: boolean;
   guestCount: number;
   setGuestCount: (count: number) => void;
   submitted: boolean;
@@ -125,6 +127,8 @@ export default function GoldenSplendor({
   timeLeft,
   rsvpStatus,
   setRsvpStatus,
+  rsvpError,
+  rsvpSubmitting,
   guestCount,
   setGuestCount,
   submitted,
@@ -782,6 +786,7 @@ export default function GoldenSplendor({
             <form onSubmit={handleRsvpSubmit} className="space-y-4">
 
               <input type="text" placeholder="Your Full Name" required className="w-full rounded-xl border px-4 py-3.5 text-sm outline-none bg-white/80 focus:bg-white shadow-sm" style={{ borderColor: "rgba(197, 155, 39, 0.45)", fontFamily: FONT_HEAD }} name="guestName" defaultValue={guestName || ""} readOnly={Boolean(guestName)} />
+              {rsvpError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-left text-sm text-red-800">{rsvpError}</p>}
               
               <div className="grid grid-cols-2 gap-3">
                 <button
@@ -816,6 +821,7 @@ export default function GoldenSplendor({
 
               <button
                 type="submit"
+                disabled={rsvpSubmitting}
                 className="flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-bold uppercase tracking-widest text-[#2A1D0B] shadow-xl cursor-pointer transition-all duration-300 hover:scale-[1.02] active:scale-95"
                 style={{ 
                   background: "linear-gradient(135deg, #D4AF37 0%, #F5E6C8 50%, #B8860B 100%)",
@@ -824,7 +830,7 @@ export default function GoldenSplendor({
                   boxShadow: "0 10px 24px rgba(184, 134, 11, 0.35)"
                 }}
               >
-                <Send className="h-4 w-4" /> Send RSVP
+                <Send className="h-4 w-4" /> {rsvpSubmitting ? "Sending RSVP..." : "Send RSVP"}
               </button>
             </form>
           )}
@@ -837,6 +843,9 @@ export default function GoldenSplendor({
         <p className="mt-2 font-bold text-[#3C2A10] text-sm tracking-[0.16em] uppercase" style={{ fontFamily: FONT_HEAD }}>
           {config.coupleNames?.[0] || "Ashen"} &amp; {config.coupleNames?.[1] || "Dulangi"}
         </p>
+        <a href="/login" className="mt-5 inline-block text-[10px] uppercase tracking-[0.24em] text-[#8C6D2A] underline-offset-4 hover:underline">
+          Couple sign in
+        </a>
       </footer>
     </div>
   );

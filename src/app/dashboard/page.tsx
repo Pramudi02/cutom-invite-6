@@ -1,0 +1,216 @@
+"use client";
+
+import { Check, Copy, Pencil, Plus, Trash2, X } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+
+type Guest = {
+  guestId: string;
+  name: string;
+  inviteToken: string;
+  status: "pending" | "accepted" | "declined";
+  count: number;
+};
+
+function invitationUrl(guest: Guest) {
+  return `${window.location.origin}/?g=${encodeURIComponent(guest.name)}&t=${guest.inviteToken}`;
+}
+
+export default function GuestListPage() {
+  const [guests, setGuests] = useState<Guest[]>([]);
+  const [newName, setNewName] = useState("");
+  const [editingGuestId, setEditingGuestId] = useState("");
+  const [editingName, setEditingName] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  const loadGuests = async () => {
+    setError("");
+    try {
+      const response = await fetch("/api/cutom-invite/guests", { cache: "no-store" });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Could not load your guest list.");
+      setGuests(result.guests);
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : "Could not load your guest list.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadGuests();
+  }, []);
+
+  const addGuest = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!newName.trim()) return;
+    setSaving(true);
+    setError("");
+    try {
+      const response = await fetch("/api/cutom-invite/guests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: newName }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Could not add this guest.");
+      setGuests((current) => [result.guest, ...current]);
+      setNewName("");
+      setNotice("Guest added. Copy their personalized invitation link to share it.");
+    } catch (addError) {
+      setError(addError instanceof Error ? addError.message : "Could not add this guest.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const saveGuestName = async (guestId: string) => {
+    setError("");
+    setSaving(true);
+    try {
+      const response = await fetch("/api/cutom-invite/guests", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ guestId, name: editingName }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Could not update this guest.");
+      setGuests((current) => current.map((guest) => guest.guestId === guestId ? { ...guest, name: editingName.trim() } : guest));
+      setEditingGuestId("");
+      setNotice("Guest name updated. Previously shared links remain valid.");
+    } catch (updateError) {
+      setError(updateError instanceof Error ? updateError.message : "Could not update this guest.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const removeGuest = async (guest: Guest) => {
+    if (!window.confirm(`Remove ${guest.name} and their RSVP record?`)) return;
+    setError("");
+    try {
+      const response = await fetch("/api/cutom-invite/guests", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ guestId: guest.guestId }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Could not remove this guest.");
+      setGuests((current) => current.filter((entry) => entry.guestId !== guest.guestId));
+      setNotice("Guest removed.");
+    } catch (deleteError) {
+      setError(deleteError instanceof Error ? deleteError.message : "Could not remove this guest.");
+    }
+  };
+
+  const copyInvitation = async (guest: Guest) => {
+    try {
+      await navigator.clipboard.writeText(invitationUrl(guest));
+      setNotice(`Personalized invitation link copied for ${guest.name}.`);
+    } catch {
+      setError("Could not copy the invitation link. Check your browser clipboard permissions.");
+    }
+  };
+
+  const acceptedCount = guests.filter((guest) => guest.status === "accepted").length;
+  const pendingCount = guests.filter((guest) => guest.status === "pending").length;
+
+  return (
+    <section>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.35em] text-[#8c6d2a]">Your guest list</p>
+          <h1 className="mt-2 font-serif text-4xl sm:text-5xl">Guests & invitations</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#765f3e]">
+            Add or update guest names, then create a personalized link for each invitation.
+          </p>
+        </div>
+        <div className="flex gap-3 text-sm">
+          <span className="rounded-2xl border border-[#e4d4b5] bg-white/60 px-4 py-3"><strong>{guests.length}</strong><span className="ml-2 text-[#765f3e]">guests</span></span>
+          <span className="rounded-2xl border border-[#e4d4b5] bg-white/60 px-4 py-3"><strong>{acceptedCount}</strong><span className="ml-2 text-[#765f3e]">accepted</span></span>
+          <span className="rounded-2xl border border-[#e4d4b5] bg-white/60 px-4 py-3"><strong>{pendingCount}</strong><span className="ml-2 text-[#765f3e]">pending</span></span>
+        </div>
+      </div>
+
+      <form onSubmit={addGuest} className="mt-8 flex flex-col gap-3 rounded-3xl border border-[#e4d4b5] bg-white/70 p-4 sm:flex-row sm:p-5">
+        <input
+          required
+          maxLength={150}
+          value={newName}
+          onChange={(event) => setNewName(event.target.value)}
+          placeholder="Guest name"
+          aria-label="Guest name"
+          className="min-w-0 flex-1 rounded-xl border border-[#e4d4b5] bg-white px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#b78b3c]/40"
+        />
+        <button disabled={saving} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#7d591c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#624311] disabled:opacity-60">
+          <Plus size={17} /> Add guest
+        </button>
+      </form>
+
+      {error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
+      {notice && <p role="status" className="mt-5 rounded-xl border border-[#d6e5c7] bg-[#f2f8eb] px-4 py-3 text-sm text-[#3c6028]">{notice}</p>}
+
+      <div className="mt-6 overflow-hidden rounded-3xl border border-[#e4d4b5] bg-white/70">
+        {loading ? (
+          <p className="p-8 text-center text-sm text-[#765f3e]">Loading guests...</p>
+        ) : guests.length === 0 ? (
+          <div className="p-10 text-center">
+            <p className="font-serif text-2xl">Your list is ready to begin</p>
+            <p className="mt-2 text-sm text-[#765f3e]">Add a name above to create the first personalized invitation.</p>
+          </div>
+        ) : (
+          <ul className="divide-y divide-[#eee2cc]">
+            {guests.map((guest) => (
+              <li key={guest.guestId} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <div className="min-w-0 flex-1">
+                  {editingGuestId === guest.guestId ? (
+                    <div className="flex max-w-lg gap-2">
+                      <input
+                        autoFocus
+                        value={editingName}
+                        onChange={(event) => setEditingName(event.target.value)}
+                        maxLength={150}
+                        aria-label={`Edit ${guest.name}`}
+                        className="min-w-0 flex-1 rounded-lg border border-[#d6bd8b] bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#b78b3c]/40"
+                      />
+                      <button type="button" disabled={saving} onClick={() => void saveGuestName(guest.guestId)} className="rounded-lg bg-[#55783c] p-2 text-white" aria-label="Save name"><Check size={17} /></button>
+                      <button type="button" onClick={() => setEditingGuestId("")} className="rounded-lg border border-[#e4d4b5] p-2" aria-label="Cancel edit"><X size={17} /></button>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <p className="truncate font-medium">{guest.name}</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingGuestId(guest.guestId);
+                          setEditingName(guest.name);
+                          setError("");
+                          setNotice("");
+                        }}
+                        className="rounded p-1 text-[#8c6d2a] hover:bg-[#f1e7d2]"
+                        aria-label={`Edit ${guest.name}`}
+                      ><Pencil size={14} /></button>
+                    </div>
+                  )}
+                  <p className="mt-1 text-xs capitalize text-[#8c7655]">
+                    {guest.status}{guest.status === "accepted" && ` · ${guest.count} ${guest.count === 1 ? "guest" : "guests"}`}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button type="button" onClick={() => void copyInvitation(guest)} className="inline-flex items-center gap-2 rounded-full border border-[#d6bd8b] px-4 py-2 text-xs font-semibold text-[#6e501b] hover:bg-[#f7f0e2]">
+                    <Copy size={14} /> Copy invitation
+                  </button>
+                  <button type="button" onClick={() => void removeGuest(guest)} className="inline-flex items-center gap-2 rounded-full border border-red-200 px-4 py-2 text-xs text-red-800 hover:bg-red-50">
+                    <Trash2 size={14} /> Remove
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
