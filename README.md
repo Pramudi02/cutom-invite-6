@@ -20,29 +20,33 @@ Standalone Next.js wedding invitation website built exclusively around the **Gol
 
 The host login uses the couple names joined by a hyphen as the username and the wedding date as `YYYYMMDD` for the password. Open `/login` to sign in.
 
-The dashboard uses a separate MongoDB database named `cutom-invite`, with the independent collections `cutom-invite-guests` and `cutom-invite-rsvps`. It does not read or write the invitation app's existing data. Configure these environment variables:
+The dashboard uses a separate MongoDB database (defaults to `cutom-invite`), with the independent collections `cutom-invite-guests` and `cutom-invite-rsvps`. Set `CUTOM_INVITE_MONGODB_URI` to the connection URI for the new database and, if desired, `CUTOM_INVITE_MONGODB_DATABASE` to its name. It does not read or write the invitation app's existing data. Configure:
 
-- `CUTOM_INVITE_MONGODB_SETUP_URI`: temporary database-administrator URI for the one-time collection setup.
-- `CUTOM_INVITE_MONGODB_URI`: runtime URI for a restricted database user.
+- `CUTOM_INVITE_MONGODB_URI`: the app's MongoDB URI; the setup script uses this by default.
+- `CUTOM_INVITE_MONGODB_SETUP_URI`: optional one-time setup URI if you want to use a separate database administrator.
+- `CUTOM_INVITE_MONGODB_DATABASE`: optional database name; defaults to `cutom-invite`.
 - `CUTOM_INVITE_SESSION_SECRET`: a private random secret used to sign host sessions.
 
-Run `npm run db:setup:cutom-invite` once using the setup URI. The script only creates missing collections and indexes; it does not drop or replace anything. Then create a runtime role restricted to these collection actions:
+Run `npm run db:setup:cutom-invite` once. The script uses the optional setup URI when provided, otherwise the runtime URI. It only creates missing collections and indexes; it does not drop or replace anything. To use one URI and still prevent the app from dropping collections, give its MongoDB user a custom role limited to these actions:
+
+The role example uses the default database name. If `CUTOM_INVITE_MONGODB_DATABASE` is different, replace the database name below with that value.
 
 ```javascript
 use cutom-invite
 db.createRole({
   role: "cutomInviteRuntime",
   privileges: [
-    { resource: { db: "cutom-invite", collection: "cutom-invite-guests" }, actions: ["find", "insert", "update", "remove"] },
-    { resource: { db: "cutom-invite", collection: "cutom-invite-rsvps" }, actions: ["find", "insert", "update", "remove"] }
+    { resource: { db: "cutom-invite", collection: "" }, actions: ["listCollections", "createCollection"] },
+    { resource: { db: "cutom-invite", collection: "cutom-invite-guests" }, actions: ["find", "insert", "update", "remove", "createIndex"] },
+    { resource: { db: "cutom-invite", collection: "cutom-invite-rsvps" }, actions: ["find", "insert", "update", "remove", "createIndex"] }
   ],
   roles: []
 })
 ```
 
-Assign that role to the user configured in `CUTOM_INVITE_MONGODB_URI`. Do not grant the runtime user `dropCollection`, `dropDatabase`, or database-administrator privileges. Keep the setup URI out of the deployed app runtime.
+Assign that role to the database user in the URI. Do not grant it `dropCollection`, `dropDatabase`, or database-administrator privileges. If you use an administrator URI as the runtime URI, the app account may be able to delete collections; use the optional setup URI only for bootstrapping instead.
 
-Personalized links are created from the guest list and include a unique invitation token. RSVPs are accepted only through those links. The restricted runtime role prevents the application from dropping these collections; database administrators can still manage them.
+Personalized links are created from the guest list and include a unique invitation token. RSVPs are accepted only through those links. The restricted role prevents the application from dropping these collections; database administrators can still manage them.
 
 ## Local Development
 

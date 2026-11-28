@@ -1,11 +1,11 @@
 import mongoose from "mongoose";
 
-const uri = process.env.CUTOM_INVITE_MONGODB_SETUP_URI;
+const uri = process.env.CUTOM_INVITE_MONGODB_SETUP_URI || process.env.CUTOM_INVITE_MONGODB_URI;
 if (!uri) {
-  throw new Error("Set CUTOM_INVITE_MONGODB_SETUP_URI to a database-administrator MongoDB URI for one-time setup.");
+  throw new Error("Set CUTOM_INVITE_MONGODB_URI or CUTOM_INVITE_MONGODB_SETUP_URI for one-time setup.");
 }
 
-const database = "cutom-invite";
+const database = process.env.CUTOM_INVITE_MONGODB_DATABASE || "cutom-invite";
 const collections = ["cutom-invite-guests", "cutom-invite-rsvps"];
 
 try {

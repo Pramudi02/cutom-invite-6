@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-export const CUTOM_INVITE_DATABASE = "cutom-invite";
+export const CUTOM_INVITE_DATABASE = process.env.CUTOM_INVITE_MONGODB_DATABASE || "cutom-invite";
 export const CUTOM_INVITE_GUESTS_COLLECTION = "cutom-invite-guests";
 export const CUTOM_INVITE_RSVPS_COLLECTION = "cutom-invite-rsvps";
 
