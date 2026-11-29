@@ -46,11 +46,11 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
   musicUrl: "/music/traditional.mp3",
   animationType: "particles",
   coupleNames: ["Ashen", "Dulangi"],
-  weddingDate: "2027-01-04T17:00:00",
+  weddingDate: "2027-01-04T17:31:00",
   rsvpDeadline: "",
   rsvpDelivery: "whatsapp",
   rsvpWhatsappNumber: "94768797007",
-  timeLabel: "Monday, January 4, 2027 at 5:00 PM",
+  timeLabel: "Monday, January 4, 2027 at 5:31 PM",
   dressCode: "",
   venue: "Paradise Inn-Bolgoda ( Garden Area )",
   venueAddress: "Paradise Inn-Bolgoda ( Garden Area )",
@@ -69,7 +69,7 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
   events: [
     {
       title: "Poruwa ceremony",
-      time: "5:24 PM",
+      time: "5:31 PM",
       location: "Paradise Inn-Bolgoda ( Garden Area )",
       icon: "poruwa",
     },
