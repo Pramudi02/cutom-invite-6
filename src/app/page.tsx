@@ -322,8 +322,6 @@ function GoldenSplendorPageContent() {
   const [wishName, setWishName] = useState("");
   const [wishMessage, setWishMessage] = useState("");
   const [wishSent, setWishSent] = useState(false);
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -352,22 +350,6 @@ function GoldenSplendorPageContent() {
       active = false;
     };
   }, [guestName, inviteToken]);
-
-  useEffect(() => {
-    const targetDate = new Date(normalizeInvitationDate(config.weddingDate)).getTime();
-    const updateCountdown = () => {
-      const distance = Math.max(targetDate - Date.now(), 0);
-      setTimeLeft({
-        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((distance / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((distance / (1000 * 60)) % 60),
-        seconds: Math.floor((distance / 1000) % 60),
-      });
-    };
-    updateCountdown();
-    const timer = setInterval(updateCountdown, 1000);
-    return () => clearInterval(timer);
-  }, [config.weddingDate]);
 
   useEffect(() => {
     if (invitationOpened && !isEmbed) {
@@ -488,7 +470,6 @@ function GoldenSplendorPageContent() {
         isEmbed={isEmbed}
         guestName={verifiedGuestName}
         config={config}
-        timeLeft={timeLeft}
         wishes={[]}
         rsvpStatus={rsvpStatus}
         setRsvpStatus={setRsvpStatus}

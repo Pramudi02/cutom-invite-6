@@ -8,8 +8,6 @@ Standalone Next.js wedding invitation website built exclusively around the **Gol
 - **Background Music** (`/music/traditional.mp3`) with floating audio toggle
 - **Gold Particle Canvas Animation** after envelope reveal
 - **Hero & Gilded Date Card** with Google Calendar integration
-- **Our Story Timeline** with illustrated keepsake artwork
-- **Live Countdown Timer** to the wedding date
 - **Schedule of Events** & **When & Where** with interactive Google/Apple Maps venue card
 - **Moments in Gold Gallery** with lightbox preview
 - **RSVP Form** with guest-specific links and server-side RSVP recording

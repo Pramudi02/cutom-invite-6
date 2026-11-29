@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Ashen & Dulangi — Wedding Invitation",
   description:
-    "You are warmly invited to the Poruwa ceremony of Ashen & Dulangi on Monday, January 4, 2027 at Paradise inn bolgoda ( Garden Hall ).",
+    "You are warmly invited to the Poruwa ceremony of Ashen & Dulangi on Monday, January 4, 2027 at Paradise Inn-Bolgoda ( Garden Area ).",
   alternates: {
     canonical: `${SITE_URL}/`,
   },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     siteName: "Ashen & Dulangi — Wedding Invitation",
     title: "Ashen & Dulangi — Wedding Invitation",
     description:
-      "A Golden Celebration of Love, Radiance, and New Beginnings. Join us on Monday, January 4, 2027 at Paradise inn bolgoda ( Garden Hall ).",
+      "A Golden Celebration of Love, Radiance, and New Beginnings. Join us on Monday, January 4, 2027 at Paradise Inn-Bolgoda ( Garden Area ).",
     images: [
       {
         url: SEO_IMAGE_URL,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ashen & Dulangi — Wedding Invitation",
     description:
-      "A Golden Celebration of Love, Radiance, and New Beginnings. Join us on Monday, January 4, 2027 at Paradise inn bolgoda ( Garden Hall ).",
+      "A Golden Celebration of Love, Radiance, and New Beginnings. Join us on Monday, January 4, 2027 at Paradise Inn-Bolgoda ( Garden Area ).",
     images: [SEO_IMAGE_URL],
   },
   icons: {
@@ -69,7 +69,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Great+Vibes&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
           rel="stylesheet"
         />
       </head>

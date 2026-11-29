@@ -7,12 +7,6 @@ export interface WeddingEvent {
   icon: string;
 }
 
-export interface TimelineStep {
-  year?: string;
-  title: string;
-  desc: string;
-}
-
 export interface GoldenSplendorConfig {
   id: string;
   name: string;
@@ -33,14 +27,11 @@ export interface GoldenSplendorConfig {
   venueAddress?: string;
   coverTitle?: string;
   coverSubtitle?: string;
-  countdownTitle?: string;
   mapUrl?: string;
   heroImage: string;
-  storyPhoto1: string;
   introVideoUrl: string;
   introVideoPoster: string;
   galleryImages: string[];
-  timeline: TimelineStep[];
   events: WeddingEvent[];
   rsvpQuestions?: RsvpQuestion[];
   contentMode: "catalogue" | "customer";
@@ -61,11 +52,10 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
   rsvpWhatsappNumber: "94768797007",
   timeLabel: "Monday, January 4, 2027 at 5:00 PM",
   dressCode: "",
-  venue: "Paradise inn bolgoda ( Garden Hall )",
-  venueAddress: "Paradise inn bolgoda",
+  venue: "Paradise Inn-Bolgoda ( Garden Area )",
+  venueAddress: "Paradise Inn-Bolgoda ( Garden Area )",
   mapUrl: "https://maps.app.goo.gl/KUgCGAHf21cGdgHv7",
   heroImage: "/golden-splendor/hero.webp",
-  storyPhoto1: "/golden-splendor/story.webp",
   introVideoUrl: "/golden-splendor/envelope-open.mp4",
   introVideoPoster: "/golden-splendor/envelope-closed.webp",
   galleryImages: [
@@ -76,28 +66,11 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
     "/royal-monarch/beach-5.webp",
     "/royal-monarch/beach-6.webp",
   ],
-  timeline: [
-    {
-      year: "",
-      title: "The Beginning",
-      desc: "A chance meeting on an ordinary day turned two strangers into inseparable friends.",
-    },
-    {
-      year: "",
-      title: "Falling in Love",
-      desc: "Long conversations and shared dreams slowly grew into something far deeper than friendship.",
-    },
-    {
-      year: "",
-      title: "Forever Begins",
-      desc: "Surrounded by the people we love most, we joyfully begin our happily ever after.",
-    },
-  ],
   events: [
     {
       title: "Poruwa ceremony",
       time: "5:24 PM",
-      location: "Paradise inn bolgoda ( Garden Hall )",
+      location: "Paradise Inn-Bolgoda ( Garden Area )",
       icon: "poruwa",
     },
   ],

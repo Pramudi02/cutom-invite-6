@@ -16,12 +16,6 @@ interface WeddingEvent {
   icon: string;
 }
 
-interface TimelineStep {
-  year?: string;
-  title: string;
-  desc: string;
-}
-
 interface GuestWish {
   id: number;
   name: string;
@@ -42,21 +36,15 @@ interface GoldenSplendorProps extends PersonalizedGuestProps {
     weddingDate: string;
     timeLabel: string;
     events: WeddingEvent[];
-    timeline: TimelineStep[];
     galleryImages: string[];
     heroImage?: string;
-    storyPhoto1?: string;
     coverTitle?: string;
     coverSubtitle?: string;
     invitationWording?: string;
-    countdownTitle?: string;
-    storyTitle?: string;
-    storyText?: string;
     footerQuote?: string;
     mapUrl?: string;
     rsvpQuestions?: RsvpQuestion[];
   };
-  timeLeft: { days: number; hours: number; minutes: number; seconds: number };
   wishes: GuestWish[];
   rsvpStatus: "accept" | "decline" | null;
   setRsvpStatus: (status: "accept" | "decline" | null) => void;
@@ -79,8 +67,9 @@ interface GoldenSplendorProps extends PersonalizedGuestProps {
 }
 
 const FONT_HEAD = "var(--gold-font-head, 'Playfair Display', Georgia, serif)";
-const FONT_SERIF = "var(--gold-font-serif, 'Cormorant Garamond', Georgia, serif)";
+const FONT_SERIF = "var(--gold-font-serif, 'Times New Roman', Times, serif)";
 const FONT_SCRIPT = "var(--gold-font-script, 'Pinyon Script', 'Great Vibes', cursive)";
+const HEADING_TEXT_SHADOW = "0 5px 16px rgba(255, 244, 205, 0.95), 0 10px 28px rgba(255, 244, 205, 0.72), 0 4px 10px rgba(60, 42, 16, 0.12)";
 
 const INVITATION_TIME_ZONE = "Asia/Colombo";
 
@@ -124,7 +113,6 @@ const CardFrameCorners = ({ size = 14 }: { size?: number }) => (
 export default function GoldenSplendor({
   isEmbed = false,
   config,
-  timeLeft,
   rsvpStatus,
   setRsvpStatus,
   rsvpError,
@@ -157,7 +145,7 @@ export default function GoldenSplendor({
   const weddingTime = formatInvitationDate(config.weddingDate, { hour: "numeric", minute: "2-digit", hour12: true }, primaryEvent?.time || "5:00 PM");
   const eventLocation = config.contentMode === "customer"
     ? (config.venueAddress?.trim() || config.venue?.trim() || primaryEvent?.location?.trim() || "")
-    : (config.venue?.trim() || primaryEvent?.location || "Paradise inn bolgoda ( Garden Hall )");
+    : (config.venue?.trim() || primaryEvent?.location || "Paradise Inn-Bolgoda ( Garden Area )");
   const mapSearchLocation = config.venueAddress?.trim() || eventLocation;
 
   const parsedWeddingDate = parseInvitationDate(config.weddingDate) || new Date();
@@ -190,23 +178,11 @@ export default function GoldenSplendor({
       const style = document.createElement("style");
       style.id = styleId;
       style.innerHTML = `
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Pinyon+Script&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Pinyon+Script&display=swap');
         :root {
           --gold-font-head: 'Playfair Display', Georgia, serif;
-          --gold-font-serif: 'Cormorant Garamond', Georgia, serif;
+          --gold-font-serif: 'Times New Roman', Times, serif;
           --gold-font-script: 'Pinyon Script', cursive;
-        }
-        @keyframes goldGleamSheen {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
-        .animate-gold-gleam {
-          color: #2C1E0A;
-          background-size: 220% 100%;
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-          animation: goldGleamSheen 7s ease-in-out infinite;
         }
       `;
       document.head.appendChild(style);
@@ -241,6 +217,7 @@ export default function GoldenSplendor({
         backgroundColor: "#FAF3E3",
         color: "#4A3720",
         fontFamily: FONT_SERIF,
+        fontVariantNumeric: "lining-nums",
         fontSize: "17px",
         lineHeight: "1.7",
       }}
@@ -457,141 +434,6 @@ export default function GoldenSplendor({
         </div>
       </section>
 
-      {/* Story Section */}
-      <section id="story" className="relative z-10 py-16 sm:py-24 px-4 sm:px-8 overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 opacity-25" style={{ backgroundImage: "radial-gradient(circle at 12px 12px, rgba(184, 134, 11, 0.22) 1.5px, transparent 2px)", backgroundSize: "32px 32px" }} />
-        
-        <div
-          className="relative z-10 max-w-6xl mx-auto rounded-3xl p-6 sm:p-10 md:p-14 border"
-          style={{
-            background: "linear-gradient(135deg, rgba(255, 252, 242, 0.88) 0%, rgba(248, 238, 221, 0.76) 100%)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            borderColor: "rgba(197, 155, 39, 0.45)",
-            boxShadow: "0 20px 48px rgba(60, 42, 16, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.85)",
-          }}
-        >
-          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-            <div className="text-center md:text-left">
-              <p className="tracking-[0.42em] uppercase text-xs font-semibold" style={{ color: "#8C6D2A", fontFamily: FONT_HEAD }}>
-                Our Story
-              </p>
-              <div aria-hidden="true" className="h-px w-12 mt-3 mx-auto md:mx-0" style={{ background: "#B8860B", opacity: 0.65 }} />
-              <h2 
-                className="mt-6 font-bold leading-[1.15] animate-gold-gleam" 
-                style={{ 
-                  color: "#2C1E0A",
-                  backgroundImage: "linear-gradient(103deg, #2C1E0A 0%, #B8860B 35%, #D4AF37 60%, #2C1E0A 100%)", 
-                  fontSize: "clamp(1.9rem, 4.5vw, 3.2rem)", 
-                  fontFamily: FONT_HEAD, 
-                  letterSpacing: "0.01em" 
-                }}
-              >
-                Gilded Hearts, Eternal Bond
-              </h2>
-
-              <div className="mt-8 space-y-6 text-left">
-                {(config.timeline && config.timeline.length > 0 ? config.timeline : []).map((step, index) => (
-                  <article
-                    key={index}
-                    className="relative pl-5 border-l-2 transition-transform duration-200"
-                    style={{ borderColor: "rgba(197, 155, 39, 0.55)" }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-[5px] top-1.5 h-2 w-2 rotate-45"
-                      style={{ background: "#B8860B", boxShadow: "0 0 6px rgba(184, 134, 11, 0.6)" }}
-                    />
-                    {step.year && step.year.trim() && (
-                      <span className="block text-xs uppercase tracking-widest font-semibold mb-1" style={{ color: "#B8860B" }}>
-                        {step.year}
-                      </span>
-                    )}
-                    {step.title && (
-                      <h3
-                        className="text-lg sm:text-xl font-medium"
-                        style={{ color: "#3C2A10", fontFamily: FONT_HEAD, fontSize: "1.25rem" }}
-                      >
-                        {step.title}
-                      </h3>
-                    )}
-                    {step.desc && (
-                      <p
-                        className="mt-1.5 text-sm sm:text-base leading-relaxed italic"
-                        style={{ color: "#5C4328", fontFamily: FONT_SERIF, fontSize: "1.08rem", lineHeight: 1.65 }}
-                      >
-                        {step.desc}
-                      </p>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            {/* Story graphic illustration */}
-            <div className="relative mx-auto flex items-center justify-center" style={{ width: "min(380px, 100%)", aspectRatio: "1 / 1" }}>
-              <img
-                src={config.storyPhoto1 || "/golden-splendor/story.webp"}
-                alt="Our Story illustration"
-                className="w-full h-full object-contain select-none transition-transform duration-700 hover:scale-105"
-                style={{ filter: "drop-shadow(0 18px 30px rgba(60, 42, 16, 0.18))" }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Countdown Section */}
-      <section id="countdown-block" className="py-12 px-6 relative z-10">
-        <div 
-          className="max-w-2xl mx-auto rounded-[24px] border p-8 sm:p-10 text-center" 
-          style={{ 
-            background: "linear-gradient(160deg, rgba(255, 252, 242, 0.88), rgba(248, 238, 221, 0.76))", 
-            backdropFilter: "blur(14px)", 
-            WebkitBackdropFilter: "blur(14px)",
-            border: "1.5px solid rgba(197, 155, 39, 0.55)", 
-            boxShadow: "0 24px 50px -28px rgba(60, 42, 16, 0.18), 0 0 34px -18px rgba(184, 134, 11, 0.35)" 
-          }}
-        >
-          <CardFrameCorners size={14} />
-          <p className="text-[10px] tracking-[0.45em] uppercase font-bold text-[#8C6D2A]" style={{ fontFamily: FONT_HEAD }}>
-            {config.countdownTitle || "Counting Down"}
-          </p>
-          <h2 
-            className="text-2xl sm:text-3xl font-bold mt-2 animate-gold-gleam" 
-            style={{ 
-              color: "#2C1E0A",
-              backgroundImage: "linear-gradient(103deg, #2C1E0A 0%, #B8860B 35%, #D4AF37 60%, #2C1E0A 100%)",
-              fontFamily: FONT_HEAD
-            }}
-          >
-            Until We Say Forever
-          </h2>
-          <p className="mt-1 text-xs italic text-[#7A5B37] mb-6">Until we welcome you to our celebration</p>
-          
-          <div className="grid grid-cols-4 gap-2.5 sm:gap-4">
-            {[{ label: "Days", val: timeLeft.days }, { label: "Hours", val: timeLeft.hours }, { label: "Minutes", val: timeLeft.minutes }, { label: "Seconds", val: timeLeft.seconds }].map(item => (
-              <div 
-                key={item.label} 
-                className="py-4 sm:py-5 px-1 rounded-2xl border transition-transform duration-300 hover:-translate-y-1" 
-                style={{ 
-                  background: "linear-gradient(135deg, rgba(255, 246, 214, 0.85) 0%, rgba(247, 224, 168, 0.6) 45%, rgba(218, 168, 85, 0.4) 100%)",
-                  border: "1.5px solid rgba(197, 155, 39, 0.55)",
-                  boxShadow: "inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 8px 20px rgba(60, 42, 16, 0.12)"
-                }}
-              >
-                <span className="block text-2xl sm:text-4xl font-bold tabular-nums text-[#3C2A10]" style={{ fontFamily: FONT_HEAD }}>
-                  {String(item.val).padStart(2, "0")}
-                </span>
-                <span className="block text-[9px] uppercase tracking-[0.24em] mt-1 text-[#7A5B37] font-semibold" style={{ fontFamily: FONT_HEAD }}>
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Schedule of Events commented out as requested */}
       {/* <FeaturedWeddingSchedule
         events={config.events}
@@ -603,16 +445,16 @@ export default function GoldenSplendor({
       {/* When & Where Section */}
       <section id="when-and-where" className="py-16 sm:py-20 px-4 relative z-10">
         <div className="mb-10 text-center sm:mb-14">
-          <p className="mb-2 text-[0.68rem] uppercase tracking-[0.46em] font-bold" style={{ color: "#8C6D2A", fontFamily: FONT_HEAD }}>
+          <p className="mb-3 inline-flex items-center rounded-full border border-[#B8860B]/55 bg-[#FFF9E8]/90 px-4 py-1.5 text-[0.68rem] uppercase tracking-[0.32em] font-bold shadow-sm" style={{ color: "#6B4E16", fontFamily: FONT_HEAD }}>
             Date &amp; Venue
           </p>
           <h2 
-            className="mx-auto w-fit leading-tight text-3xl sm:text-4xl md:text-5xl font-bold animate-gold-gleam" 
+            className="mx-auto w-fit leading-tight text-3xl sm:text-4xl md:text-5xl font-bold"
             style={{ 
-              color: "#2C1E0A",
-              backgroundImage: "linear-gradient(103deg, #2C1E0A 0%, #B8860B 35%, #D4AF37 60%, #2C1E0A 100%)", 
+              color: "#3C2A10",
               letterSpacing: "0.01em",
-              fontFamily: FONT_HEAD
+              fontFamily: FONT_SERIF,
+              textShadow: HEADING_TEXT_SHADOW,
             }}
           >
             When &amp; Where
@@ -631,7 +473,7 @@ export default function GoldenSplendor({
         </div>
 
         
-<div className="mx-auto max-w-3xl flex flex-col gap-8">
+<div className="mx-auto max-w-3xl flex flex-col gap-8" style={{ fontFamily: FONT_SERIF }}>
           {config.events.filter((event) => event === primaryEvent).map((event, index) => (
             <article 
               key={`${event.title}-${index}`} 
@@ -650,16 +492,16 @@ export default function GoldenSplendor({
                   <Clock className="h-5 w-5 text-[#B8860B]" />
                 </span>
               </div>
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.38em]" style={{ color: "#B8860B", fontFamily: FONT_HEAD }}>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.38em]" style={{ color: "#6B4E16", fontFamily: FONT_SERIF }}>
                 The Celebration
               </p>
               <h3 
-                className="mb-5 text-2xl font-bold sm:text-3xl animate-gold-gleam" 
+                className="mb-5 text-2xl font-bold sm:text-3xl"
                 style={{ 
-                  color: "#2C1E0A",
-                  backgroundImage: "linear-gradient(103deg, #2C1E0A 0%, #B8860B 35%, #D4AF37 60%, #2C1E0A 100%)",
-                  fontFamily: FONT_HEAD,
-                  letterSpacing: "0.03em"
+                  color: "#3C2A10",
+                  fontFamily: FONT_SERIF,
+                  letterSpacing: "0.03em",
+                  textShadow: HEADING_TEXT_SHADOW,
                 }}
               >
                 {event.title}
@@ -705,10 +547,10 @@ export default function GoldenSplendor({
           {/* Location with Map Card */}
           <LuxuryVenueMap
             location={mapSearchLocation}
-            venueTitle={eventLocation}
-            dateLabel={weddingDateLabel}
+            venueName="Paradise Inn-Bolgoda (Garden Area)"
+            venueTitle="Location Details"
             theme="gold"
-            fontHead={FONT_HEAD}
+            fontHead={FONT_SERIF}
             mapUrl={config.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapSearchLocation)}`}
           />
         </div>
@@ -718,8 +560,8 @@ export default function GoldenSplendor({
       <section id="gallery" className="py-16 sm:py-20 px-6 sm:px-8 border-t relative z-10" style={{ borderColor: "rgba(197, 155, 39, 0.25)" }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
-            <p className="text-[10px] tracking-[0.45em] uppercase font-bold text-[#8C6D2A]" style={{ fontFamily: FONT_HEAD }}>Captured Moments</p>
-            <h2 className="text-3xl sm:text-4xl font-bold mt-2 animate-gold-gleam" style={{ color: "#2C1E0A", backgroundImage: "linear-gradient(103deg, #2C1E0A 0%, #B8860B 35%, #D4AF37 60%, #2C1E0A 100%)", fontFamily: FONT_HEAD }}>
+            <p className="mb-3 inline-flex items-center rounded-full border border-[#B8860B]/55 bg-[#FFF9E8]/90 px-4 py-1.5 text-[0.68rem] uppercase tracking-[0.32em] font-bold shadow-sm" style={{ color: "#6B4E16", fontFamily: FONT_HEAD }}>Captured Moments</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mt-2" style={{ color: "#3C2A10", fontFamily: FONT_HEAD, textShadow: HEADING_TEXT_SHADOW }}>
               Moments in Gold
             </h2>
             <div className="mx-auto my-3 h-px w-20" style={{ background: "linear-gradient(90deg, transparent, rgba(197, 155, 39, 0.8), transparent)" }} />
@@ -771,7 +613,7 @@ export default function GoldenSplendor({
         <div className="max-w-xl mx-auto rounded-[24px] border p-8 sm:p-12 text-center" style={{ background: "linear-gradient(160deg, rgba(255, 252, 242, 0.88), rgba(248, 238, 221, 0.76))", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", border: "1.5px solid rgba(197, 155, 39, 0.55)", boxShadow: "0 24px 50px -28px rgba(60, 42, 16, 0.18)" }}>
           <CardFrameCorners size={14} />
           <p className="text-[10px] tracking-[0.45em] uppercase font-bold text-[#8C6D2A]" style={{ fontFamily: FONT_HEAD }}>Celebrate With Us</p>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-2 animate-gold-gleam" style={{ color: "#2C1E0A", backgroundImage: "linear-gradient(103deg, #2C1E0A 0%, #B8860B 35%, #D4AF37 60%, #2C1E0A 100%)", fontFamily: FONT_HEAD }}>
+          <h2 className="text-3xl sm:text-4xl font-bold mt-2" style={{ color: "#3C2A10", fontFamily: FONT_HEAD, textShadow: HEADING_TEXT_SHADOW }}>
             Will You Join Us?
           </h2>
           <p className="mt-2 text-xs italic text-[#7A5B37] mb-3">Kindly respond to assist our preparations.</p>
@@ -785,7 +627,7 @@ export default function GoldenSplendor({
           ) : (
             <form onSubmit={handleRsvpSubmit} className="space-y-4">
 
-              <input type="text" placeholder="Your Full Name" required className="w-full rounded-xl border px-4 py-3.5 text-sm outline-none bg-white/80 focus:bg-white shadow-sm" style={{ borderColor: "rgba(197, 155, 39, 0.45)", fontFamily: FONT_HEAD }} name="guestName" defaultValue={guestName || ""} readOnly={Boolean(guestName)} />
+              <input type="text" placeholder="Your Name" required className="w-full rounded-xl border px-4 py-3.5 text-sm outline-none bg-white/80 focus:bg-white shadow-sm" style={{ borderColor: "rgba(197, 155, 39, 0.45)", fontFamily: FONT_HEAD }} name="guestName" defaultValue={guestName || ""} readOnly={Boolean(guestName)} />
               {rsvpError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-left text-sm text-red-800">{rsvpError}</p>}
               
               <div className="grid grid-cols-2 gap-3">
@@ -843,9 +685,6 @@ export default function GoldenSplendor({
         <p className="mt-2 font-bold text-[#3C2A10] text-sm tracking-[0.16em] uppercase" style={{ fontFamily: FONT_HEAD }}>
           {config.coupleNames?.[0] || "Ashen"} &amp; {config.coupleNames?.[1] || "Dulangi"}
         </p>
-        <a href="/login" className="mt-5 inline-block text-[10px] uppercase tracking-[0.24em] text-[#8C6D2A] underline-offset-4 hover:underline">
-          Couple sign in
-        </a>
       </footer>
     </div>
   );

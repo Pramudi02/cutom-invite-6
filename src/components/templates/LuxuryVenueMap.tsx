@@ -9,6 +9,7 @@ const DEFAULT_MAP_URL = "https://maps.app.goo.gl/KUgCGAHf21cGdgHv7";
 
 interface LuxuryVenueMapProps {
   location: string;
+  venueName?: string;
   venueTitle?: string;
   dateLabel?: string;
   timeLabel?: string;
@@ -206,6 +207,7 @@ function CornerAccents({ color }: { color: string }) {
 
 export default function LuxuryVenueMap({
   location,
+  venueName = location,
   venueTitle = "Location & Directions",
   dateLabel,
   timeLabel,
@@ -218,7 +220,7 @@ export default function LuxuryVenueMap({
   const [copied, setCopied] = useState(false);
   const t = THEME_STYLES[theme] || THEME_STYLES.gold;
 
-  const encodedLocation = encodeURIComponent(location || "Paradise inn bolgoda");
+  const encodedLocation = encodeURIComponent(location || "Paradise Inn-Bolgoda ( Garden Area )");
   const googleMapsUrl = mapUrl || DEFAULT_MAP_URL;
   const embedUrl = `https://maps.google.com/maps?q=${encodedLocation}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 
@@ -272,7 +274,7 @@ export default function LuxuryVenueMap({
           letterSpacing: "-0.01em",
         }}
       >
-        {location}
+        {venueName}
       </h3>
 
       {/* Optional Date & Time line */}
