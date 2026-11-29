@@ -150,11 +150,32 @@ export default function GoldenSplendor({
 
   const parsedWeddingDate = parseInvitationDate(config.weddingDate) || new Date();
   const toCalendarDate = (date: Date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const calendarStart = toCalendarDate(parsedWeddingDate);
-  const calendarEndDate = new Date(parsedWeddingDate);
-  calendarEndDate.setHours(calendarEndDate.getHours() + 5);
-  const calendarEnd = toCalendarDate(calendarEndDate);
-  const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${config.coupleNames?.[0] || "Ashen"} & ${config.coupleNames?.[1] || "Dulangi"} ${primaryEvent?.title || "Wedding Celebration"}`)}&dates=${calendarStart}/${calendarEnd}&details=${encodeURIComponent(config.coupleSubtitles?.join(" & ") || "")}&location=${encodeURIComponent(eventLocation)}&ctz=Asia%2FColombo`;
+  const buildCalendarUrl = (title: string, startDate: Date) => {
+    const endDate = new Date(startDate);
+    endDate.setHours(endDate.getHours() + 5);
+    const coupleName = `${config.coupleNames?.[0] || "Ashen"} & ${config.coupleNames?.[1] || "Dulangi"}`;
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${coupleName} ${title}`)}&dates=${toCalendarDate(startDate)}/${toCalendarDate(endDate)}&details=${encodeURIComponent(config.coupleSubtitles?.join(" & ") || "")}&location=${encodeURIComponent(eventLocation)}&ctz=Asia%2FColombo`;
+  };
+  const openingCalendarUrl = buildCalendarUrl("Wedding Celebration", parsedWeddingDate);
+  const getEventCalendarUrl = (event: WeddingEvent) => {
+    const timeMatch = event.time.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    let startDate = parsedWeddingDate;
+
+    if (timeMatch) {
+      const dateParts = new Intl.DateTimeFormat("en-US", {
+        timeZone: INVITATION_TIME_ZONE,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(parsedWeddingDate);
+      const datePart = (type: Intl.DateTimeFormatPartTypes) => dateParts.find((part) => part.type === type)?.value || "";
+      const hour = (Number(timeMatch[1]) % 12) + (timeMatch[3].toUpperCase() === "PM" ? 12 : 0);
+      const localDate = `${datePart("year")}-${datePart("month")}-${datePart("day")}`;
+      startDate = new Date(`${localDate}T${String(hour).padStart(2, "0")}:${timeMatch[2]}:00+05:30`);
+    }
+
+    return buildCalendarUrl(event.title, startDate);
+  };
 
   const [bgImage, setBgImage] = useState("/golden-splendor/velvet-web.webp");
 
@@ -406,7 +427,7 @@ export default function GoldenSplendor({
             {/* Add to Calendar button in hero card */}
             <div className="mt-5">
               <a
-                href={calUrl}
+                href={openingCalendarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-[#241606] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-md"
@@ -526,7 +547,7 @@ export default function GoldenSplendor({
               {index === 0 && (
                 <div className="mt-8">
                   <a
-                    href={calUrl}
+                    href={getEventCalendarUrl(event)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-xs font-bold uppercase tracking-widest text-[#2A1D0B] shadow-xl cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95"
