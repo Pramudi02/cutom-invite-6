@@ -495,6 +495,16 @@ export default function GoldenSplendor({
 
         
 <div className="mx-auto max-w-3xl flex flex-col gap-8" style={{ fontFamily: FONT_SERIF }}>
+          {/* Location with Map Card */}
+          <LuxuryVenueMap
+            location={mapSearchLocation}
+            venueName="Paradise Inn-Bolgoda (Garden Area)"
+            venueTitle="Location Details"
+            theme="gold"
+            fontHead={FONT_SERIF}
+            mapUrl={config.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapSearchLocation)}`}
+          />
+
           {config.events.filter((event) => event === primaryEvent).map((event, index) => (
             <article 
               key={`${event.title}-${index}`} 
@@ -565,15 +575,6 @@ export default function GoldenSplendor({
             </article>
           ))}
 
-          {/* Location with Map Card */}
-          <LuxuryVenueMap
-            location={mapSearchLocation}
-            venueName="Paradise Inn-Bolgoda (Garden Area)"
-            venueTitle="Location Details"
-            theme="gold"
-            fontHead={FONT_SERIF}
-            mapUrl={config.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapSearchLocation)}`}
-          />
         </div>
       </section>
 
