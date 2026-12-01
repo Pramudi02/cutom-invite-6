@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Ashen & Dulangi — Wedding Invitation",
   description:
-    "You are warmly invited to the Poruwa ceremony of Ashen & Dulangi on Monday, January 4, 2027 at Paradise Inn-Bolgoda ( Garden Area ).",
+    "You are warmly invited to the Poruwa ceremony of Ashen & Dulangi on Monday, January 4, 2027 at Paradise Inn, Bolgoda ( Garden Area ).",
   alternates: {
     canonical: `${SITE_URL}/`,
   },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     siteName: "Ashen & Dulangi — Wedding Invitation",
     title: "Ashen & Dulangi — Wedding Invitation",
     description:
-      "Joyfully invite you to celebrate their wedding. Join us on Monday, January 4, 2027 at Paradise Inn-Bolgoda ( Garden Area ).",
+      "Joyfully invite you to celebrate their wedding. Join us on Monday, January 4, 2027 at Paradise Inn, Bolgoda ( Garden Area ).",
     images: [
       {
         url: SEO_IMAGE_URL,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ashen & Dulangi — Wedding Invitation",
     description:
-      "Joyfully invite you to celebrate their wedding. Join us on Monday, January 4, 2027 at Paradise Inn-Bolgoda ( Garden Area ).",
+      "Joyfully invite you to celebrate their wedding. Join us on Monday, January 4, 2027 at Paradise Inn, Bolgoda ( Garden Area ).",
     images: [SEO_IMAGE_URL],
   },
   icons: {

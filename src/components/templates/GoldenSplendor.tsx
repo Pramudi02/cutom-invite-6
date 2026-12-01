@@ -146,7 +146,7 @@ export default function GoldenSplendor({
   const weddingTime = formatInvitationDate(config.weddingDate, { hour: "numeric", minute: "2-digit", hour12: true }, primaryEvent?.time || "5:00 PM");
   const eventLocation = config.contentMode === "customer"
     ? (config.venueAddress?.trim() || config.venue?.trim() || primaryEvent?.location?.trim() || "")
-    : (config.venue?.trim() || primaryEvent?.location || "Paradise Inn-Bolgoda ( Garden Area )");
+    : (config.venue?.trim() || primaryEvent?.location || "Paradise Inn, Bolgoda ( Garden Area )");
   const mapSearchLocation = config.venueAddress?.trim() || eventLocation;
 
   const parsedWeddingDate = parseInvitationDate(config.weddingDate) || new Date();
