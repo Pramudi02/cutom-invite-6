@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { RefreshCw } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type GuestResponse = {
   guestId: string;
@@ -22,26 +23,34 @@ const responseStatusStyles: Record<GuestResponse["status"], string> = {
 export default function RsvpManagementPage() {
   const [guests, setGuests] = useState<GuestResponse[]>([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
+  const refreshInProgress = useRef(false);
+
+  const loadRsvps = useCallback(async () => {
+    if (refreshInProgress.current) return;
+    refreshInProgress.current = true;
+    setRefreshing(true);
+    try {
+      const response = await fetch("/api/cutom-invite/guests", { cache: "no-store" });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Could not load RSVP results.");
+      setGuests(result.guests);
+      setError("");
+    } catch (loadError: unknown) {
+      setError(loadError instanceof Error ? loadError.message : "Could not load RSVP results.");
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+      refreshInProgress.current = false;
+    }
+  }, []);
 
   useEffect(() => {
-    let active = true;
-    fetch("/api/cutom-invite/guests", { cache: "no-store" })
-      .then(async (response) => {
-        const result = await response.json();
-        if (!response.ok || !result.success) throw new Error(result.error || "Could not load RSVP results.");
-        if (active) setGuests(result.guests);
-      })
-      .catch((loadError: unknown) => {
-        if (active) setError(loadError instanceof Error ? loadError.message : "Could not load RSVP results.");
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+    void loadRsvps();
+    const intervalId = window.setInterval(() => void loadRsvps(), 3000);
+    return () => window.clearInterval(intervalId);
+  }, [loadRsvps]);
 
   const accepted = guests.filter((guest) => guest.status === "accepted");
   const awaiting = guests.filter((guest) => guest.status === "awaiting");
@@ -98,7 +107,21 @@ export default function RsvpManagementPage() {
     <section>
       <p className="text-[10px] uppercase tracking-[0.35em] text-[#8c6d2a]">Guest responses</p>
       <h1 className="mt-2 font-serif text-4xl sm:text-5xl">RSVP management</h1>
-      <p className="mt-3 text-sm leading-6 text-[#765f3e]">Review replies from your personalized invitations.</p>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm leading-6 text-[#765f3e]">Review replies from your personalized invitations.</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-xs text-[#8c7655]">Auto-refreshes every 3 seconds</span>
+          <button
+            type="button"
+            onClick={() => void loadRsvps()}
+            disabled={loading || refreshing}
+            className="inline-flex items-center gap-2 rounded-full border border-[#d6bd8b] bg-white/70 px-4 py-2 text-sm font-semibold text-[#6e501b] hover:bg-[#f7f0e2] disabled:cursor-wait disabled:opacity-60"
+          >
+            <RefreshCw size={15} className={refreshing ? "animate-spin" : ""} />
+            {refreshing ? "Refreshing..." : "Refresh"}
+          </button>
+        </div>
+      </div>
 
       {error && <p role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
       {loading ? (

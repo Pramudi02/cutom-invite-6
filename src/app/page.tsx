@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import GoldenSplendor from "@/components/templates/GoldenSplendor";
 import { normalizeGuestName } from "@/components/templates/GuestPersonalization";
-import { makeWhatsappRsvpLink, readRsvpAnswers } from "@/components/templates/ExtraRsvpFields";
+import { readRsvpAnswers } from "@/components/templates/ExtraRsvpFields";
 import { GOLDEN_SPLENDOR_CONFIG } from "@/data/goldenSplendorConfig";
 
 const INVITATION_TIME_ZONE = "Asia/Colombo";
@@ -405,23 +405,7 @@ function GoldenSplendorPageContent() {
     }
 
     const answers = rsvpStatus === "accept" ? readRsvpAnswers(formData, config.rsvpQuestions || []) : {};
-    const guestStatus = rsvpStatus === "accept"
-      ? "Attending"
-      : rsvpStatus === "pending"
-        ? "Pending"
-        : "Declined";
     const savedCount = rsvpStatus === "accept" ? guestCount : 0;
-    const whatsappUrl = config.rsvpDelivery === "whatsapp" && config.rsvpWhatsappNumber
-      ? makeWhatsappRsvpLink(
-        config.rsvpWhatsappNumber,
-        rsvpGuestName,
-        guestStatus,
-        savedCount,
-        config.rsvpQuestions || [],
-        answers,
-      )
-      : null;
-    const whatsappWindow = whatsappUrl ? window.open("about:blank", "_blank") : null;
 
     setRsvpSubmitting(true);
     setRsvpError("");
@@ -446,12 +430,7 @@ function GoldenSplendorPageContent() {
       }
 
       setSubmitted(true);
-      if (whatsappUrl) {
-        if (whatsappWindow) whatsappWindow.location.href = whatsappUrl;
-        else window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-      }
     } catch (error) {
-      whatsappWindow?.close();
       setRsvpError(error instanceof Error ? error.message : "Your RSVP could not be recorded. Please try again.");
     } finally {
       setRsvpSubmitting(false);

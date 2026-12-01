@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, Copy, Pencil, Plus, Trash2, X } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { Check, Copy, Pencil, Plus, RefreshCw, Trash2, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 
 type Guest = {
   guestId: string;
@@ -29,28 +29,37 @@ export default function GuestListPage() {
   const [editingGuestId, setEditingGuestId] = useState("");
   const [editingName, setEditingName] = useState("");
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [copyingGuestId, setCopyingGuestId] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const refreshInProgress = useRef(false);
 
-  const loadGuests = async () => {
-    setError("");
+  const loadGuests = useCallback(async () => {
+    if (refreshInProgress.current) return;
+    refreshInProgress.current = true;
+    setRefreshing(true);
     try {
       const response = await fetch("/api/cutom-invite/guests", { cache: "no-store" });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Could not load your guest list.");
       setGuests(result.guests);
+      setError("");
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Could not load your guest list.");
     } finally {
       setLoading(false);
+      setRefreshing(false);
+      refreshInProgress.current = false;
     }
-  };
+  }, []);
 
   useEffect(() => {
     void loadGuests();
-  }, []);
+    const intervalId = window.setInterval(() => void loadGuests(), 3000);
+    return () => window.clearInterval(intervalId);
+  }, [loadGuests]);
 
   const addGuest = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -165,6 +174,18 @@ export default function GuestListPage() {
           <p className="mt-3 max-w-2xl text-sm leading-6 text-[#765f3e]">
             Add or update guest names, then create a personalized link for each invitation.
           </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => void loadGuests()}
+              disabled={loading || refreshing}
+              className="inline-flex items-center gap-2 rounded-full border border-[#d6bd8b] bg-white/70 px-4 py-2 text-sm font-semibold text-[#6e501b] hover:bg-[#f7f0e2] disabled:cursor-wait disabled:opacity-60"
+            >
+              <RefreshCw size={15} className={refreshing ? "animate-spin" : ""} />
+              {refreshing ? "Refreshing..." : "Refresh"}
+            </button>
+            <span className="text-xs text-[#8c7655]">Auto-refreshes every 3 seconds</span>
+          </div>
         </div>
         <div className="grid w-full grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:w-auto lg:grid-cols-6">
           <div className="rounded-2xl border border-[#7d591c] bg-gradient-to-br from-[#7d591c] to-[#a47b31] px-4 py-3 text-white shadow-md">
