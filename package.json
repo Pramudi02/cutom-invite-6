@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:setup:cutom-invite": "node scripts/setup-cutom-invite-db.mjs"
+    "db:setup:cutom-invite": "node --env-file=.env scripts/setup-cutom-invite-db.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.23.0",

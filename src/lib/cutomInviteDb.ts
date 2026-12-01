@@ -4,12 +4,13 @@ export const CUTOM_INVITE_DATABASE = process.env.CUTOM_INVITE_MONGODB_DATABASE |
 export const CUTOM_INVITE_GUESTS_COLLECTION = "cutom-invite-guests";
 export const CUTOM_INVITE_RSVPS_COLLECTION = "cutom-invite-rsvps";
 
-export type CutomInviteRsvpStatus = "accepted" | "declined";
+export type CutomInviteRsvpStatus = "accepted" | "pending" | "declined";
 
 export interface CutomInviteGuestRecord {
   guestId: string;
   name: string;
   inviteToken: string;
+  invitationSentAt?: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -27,6 +28,7 @@ const guestSchema = new Schema<CutomInviteGuestRecord>({
   guestId: { type: String, required: true },
   name: { type: String, required: true, maxlength: 150 },
   inviteToken: { type: String, required: true },
+  invitationSentAt: { type: Date, default: null },
 }, {
   collection: CUTOM_INVITE_GUESTS_COLLECTION,
   timestamps: true,
@@ -36,7 +38,7 @@ const guestSchema = new Schema<CutomInviteGuestRecord>({
 
 const rsvpSchema = new Schema<CutomInviteRsvpRecord>({
   guestId: { type: String, required: true },
-  status: { type: String, enum: ["accepted", "declined"], required: true },
+  status: { type: String, enum: ["accepted", "pending", "declined"], required: true },
   count: { type: Number, min: 0, max: 10, required: true },
   answers: { type: Schema.Types.Mixed, default: {} },
 }, {

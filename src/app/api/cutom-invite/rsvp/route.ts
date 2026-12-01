@@ -55,8 +55,8 @@ export async function POST(req: NextRequest) {
     if (!/^[a-f0-9]{64}$/.test(token)) {
       return NextResponse.json({ success: false, error: "Use the personalized invitation link to reply." }, { status: 400 });
     }
-    if (status !== "accepted" && status !== "declined") {
-      return NextResponse.json({ success: false, error: "Choose whether you can attend." }, { status: 400 });
+    if (status !== "accepted" && status !== "pending" && status !== "declined") {
+      return NextResponse.json({ success: false, error: "Choose an RSVP response." }, { status: 400 });
     }
     if (status === "accepted" && (!Number.isInteger(count) || count < 1 || count > 10)) {
       return NextResponse.json({ success: false, error: "Guest count must be between 1 and 10." }, { status: 400 });

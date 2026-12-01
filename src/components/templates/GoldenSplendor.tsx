@@ -46,8 +46,8 @@ interface GoldenSplendorProps extends PersonalizedGuestProps {
     rsvpQuestions?: RsvpQuestion[];
   };
   wishes: GuestWish[];
-  rsvpStatus: "accept" | "decline" | null;
-  setRsvpStatus: (status: "accept" | "decline" | null) => void;
+  rsvpStatus: "accept" | "pending" | "decline" | null;
+  setRsvpStatus: (status: "accept" | "pending" | "decline" | null) => void;
   rsvpError: string;
   rsvpSubmitting: boolean;
   guestCount: number;
@@ -389,7 +389,7 @@ export default function GoldenSplendor({
               textShadow: "0 1px 2px rgba(255, 252, 242, 0.8)"
             }}
           >
-            A Golden Celebration of Love, Radiance, and New Beginnings
+            Joyfully invite you to celebrate their wedding
           </p>
 
           {/* Gilded Royal Date & Venue Card */}
@@ -416,7 +416,7 @@ export default function GoldenSplendor({
             <div className="flex flex-col items-center gap-2 text-[#4D351A] text-sm sm:text-base font-medium">
               <div className="flex items-center gap-2 text-[#8C6514] font-semibold">
                 <Clock className="w-4 h-4 text-[#B8860B]" />
-                <span>at {weddingTime}</span>
+                <span>{weddingTime}</span>
               </div>
               <div className="flex items-center gap-2 text-[#241606] font-semibold text-base sm:text-lg">
                 <MapPin className="w-4 h-4 text-[#B8860B]" />
@@ -652,24 +652,39 @@ export default function GoldenSplendor({
               <input type="text" placeholder="Your Name" required className="w-full rounded-xl border px-4 py-3.5 text-sm outline-none bg-white/80 focus:bg-white shadow-sm" style={{ borderColor: "rgba(197, 155, 39, 0.45)", fontFamily: FONT_HEAD }} name="guestName" defaultValue={guestName || ""} readOnly={Boolean(guestName)} />
               {rsvpError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-left text-sm text-red-800">{rsvpError}</p>}
               
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 <button
                   type="button"
+                  aria-pressed={rsvpStatus === "accept"}
                   onClick={() => setRsvpStatus("accept")}
-                  className={`rounded-xl border px-4 py-3.5 text-xs font-bold uppercase tracking-widest transition-all cursor-pointer shadow-sm ${rsvpStatus === "accept" ? "bg-[#B8860B] text-white" : "bg-white/70 text-[#3C2A10] hover:bg-white"}`}
+                  className={`rounded-xl border px-2 py-3.5 text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm sm:px-4 sm:text-xs sm:tracking-widest ${rsvpStatus === "accept" ? "bg-[#B8860B] text-white" : "bg-white/70 text-[#3C2A10] hover:bg-white"}`}
                   style={{ borderColor: "rgba(197, 155, 39, 0.45)", fontFamily: FONT_HEAD }}
                 >
                   ✓ Attending
                 </button>
                 <button
                   type="button"
+                  aria-pressed={rsvpStatus === "pending"}
+                  onClick={() => setRsvpStatus("pending")}
+                  className={`rounded-xl border px-2 py-3.5 text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm sm:px-4 sm:text-xs sm:tracking-widest ${rsvpStatus === "pending" ? "bg-blue-700 text-white" : "bg-white/70 text-[#3C2A10] hover:bg-white"}`}
+                  style={{ borderColor: "rgba(197, 155, 39, 0.45)", fontFamily: FONT_HEAD }}
+                >
+                  Pending
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={rsvpStatus === "decline"}
                   onClick={() => setRsvpStatus("decline")}
-                  className={`rounded-xl border px-4 py-3.5 text-xs font-bold uppercase tracking-widest transition-all cursor-pointer shadow-sm ${rsvpStatus === "decline" ? "bg-red-800 text-white" : "bg-white/70 text-[#3C2A10] hover:bg-white"}`}
+                  className={`rounded-xl border px-2 py-3.5 text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm sm:px-4 sm:text-xs sm:tracking-widest ${rsvpStatus === "decline" ? "bg-red-800 text-white" : "bg-white/70 text-[#3C2A10] hover:bg-white"}`}
                   style={{ borderColor: "rgba(197, 155, 39, 0.45)", fontFamily: FONT_HEAD }}
                 >
                   ✕ Declining
                 </button>
               </div>
+
+              {rsvpStatus === "pending" && (
+                <p className="text-xs text-[#7A5B37]">You can update your response later using this invitation link.</p>
+              )}
 
               {rsvpStatus === "accept" && (
                 <div className="rounded-xl border p-4 text-left border-[#B8860B]/35 bg-white/60">

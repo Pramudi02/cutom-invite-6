@@ -314,7 +314,7 @@ function GoldenSplendorPageContent() {
   const [invitationOpened, setInvitationOpened] = useState(isEmbed);
   const [animActive, setAnimActive] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
-  const [rsvpStatus, setRsvpStatus] = useState<"accept" | "decline" | null>(null);
+  const [rsvpStatus, setRsvpStatus] = useState<"accept" | "pending" | "decline" | null>(null);
   const [guestCount, setGuestCount] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [rsvpSubmitting, setRsvpSubmitting] = useState(false);
@@ -396,7 +396,7 @@ function GoldenSplendorPageContent() {
       return;
     }
     if (!rsvpStatus) {
-      setRsvpError("Please choose whether you can attend.");
+      setRsvpError("Please choose an RSVP response.");
       return;
     }
     if (!rsvpGuestName) {
@@ -405,7 +405,11 @@ function GoldenSplendorPageContent() {
     }
 
     const answers = rsvpStatus === "accept" ? readRsvpAnswers(formData, config.rsvpQuestions || []) : {};
-    const guestStatus = rsvpStatus === "accept" ? "Attending" : "Declined";
+    const guestStatus = rsvpStatus === "accept"
+      ? "Attending"
+      : rsvpStatus === "pending"
+        ? "Pending"
+        : "Declined";
     const savedCount = rsvpStatus === "accept" ? guestCount : 0;
     const whatsappUrl = config.rsvpDelivery === "whatsapp" && config.rsvpWhatsappNumber
       ? makeWhatsappRsvpLink(
@@ -427,7 +431,11 @@ function GoldenSplendorPageContent() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           token: inviteToken,
-          status: rsvpStatus === "accept" ? "accepted" : "declined",
+          status: rsvpStatus === "accept"
+            ? "accepted"
+            : rsvpStatus === "pending"
+              ? "pending"
+              : "declined",
           count: savedCount,
           answers,
         }),

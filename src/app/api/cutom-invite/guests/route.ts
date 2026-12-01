@@ -41,7 +41,8 @@ export async function GET(req: NextRequest) {
         guestId: guest.guestId,
         name: guest.name,
         inviteToken: guest.inviteToken,
-        status: rsvp?.status || "pending",
+        invitationSentAt: guest.invitationSentAt || null,
+        status: rsvp?.status || "awaiting",
         count: rsvp?.count || 0,
         answers: rsvp?.answers || {},
         respondedAt: rsvp?.updatedAt || null,
@@ -75,7 +76,8 @@ export async function POST(req: NextRequest) {
         guestId: guest.guestId,
         name: guest.name,
         inviteToken: guest.inviteToken,
-        status: "pending",
+        invitationSentAt: guest.invitationSentAt || null,
+        status: "awaiting",
         count: 0,
         answers: {},
         respondedAt: null,
@@ -95,8 +97,27 @@ export async function PATCH(req: NextRequest) {
       ? body as Record<string, unknown>
       : {};
     const id = typeof record.guestId === "string" ? record.guestId : "";
+    if (!id) return NextResponse.json({ success: false, error: "A guest is required." }, { status: 400 });
+
+    if (record.action === "mark-sent") {
+      await connectCutomInviteDatabase();
+      const guest = await CutomInviteGuest.findOneAndUpdate(
+        { guestId: id },
+        { $set: { invitationSentAt: new Date() } },
+        { new: true },
+      ).select("invitationSentAt").lean();
+      if (!guest) return NextResponse.json({ success: false, error: "Guest not found." }, { status: 404 });
+      if (!(guest.invitationSentAt instanceof Date) || Number.isNaN(guest.invitationSentAt.getTime())) {
+        return NextResponse.json(
+          { success: false, error: "Could not save the invitation sent status. Restart the app and try again." },
+          { status: 500 },
+        );
+      }
+      return NextResponse.json({ success: true, invitationSentAt: guest.invitationSentAt });
+    }
+
     const name = guestName(record.name);
-    if (!id || !name) {
+    if (!name) {
       return NextResponse.json({ success: false, error: "A guest and a valid name are required." }, { status: 400 });
     }
 
