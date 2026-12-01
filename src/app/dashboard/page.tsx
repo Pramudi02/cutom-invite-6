@@ -2,6 +2,7 @@
 
 import { Check, Copy, Pencil, Plus, RefreshCw, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import GuestStats from "./_components/GuestStats";
 
 type Guest = {
   guestId: string;
@@ -160,6 +161,10 @@ export default function GuestListPage() {
   };
 
   const acceptedCount = guests.filter((guest) => guest.status === "accepted").length;
+  const totalAttending = guests.reduce(
+    (total, guest) => total + (guest.status === "accepted" ? guest.count : 0),
+    0,
+  );
   const awaitingCount = guests.filter((guest) => guest.status === "awaiting").length;
   const pendingCount = guests.filter((guest) => guest.status === "pending").length;
   const declinedCount = guests.filter((guest) => guest.status === "declined").length;
@@ -187,17 +192,15 @@ export default function GuestListPage() {
             <span className="text-xs text-[#8c7655]">Auto-refreshes every 3 seconds</span>
           </div>
         </div>
-        <div className="grid w-full grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:w-auto lg:grid-cols-6">
-          <div className="rounded-2xl border border-[#7d591c] bg-gradient-to-br from-[#7d591c] to-[#a47b31] px-4 py-3 text-white shadow-md">
-            <p className="text-xs text-white/80">Total guests</p>
-            <p className="mt-1 text-2xl font-semibold">{guests.length}</p>
-          </div>
-          <div className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3"><p className="text-xs text-blue-700">Sent</p><p className="mt-1 text-2xl font-semibold text-blue-900">{sentCount}</p></div>
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3"><p className="text-xs text-slate-600">Awaiting response</p><p className="mt-1 text-2xl font-semibold text-slate-900">{awaitingCount}</p></div>
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3"><p className="text-xs text-amber-700">Pending</p><p className="mt-1 text-2xl font-semibold text-amber-900">{pendingCount}</p></div>
-          <div className="rounded-2xl border border-green-200 bg-green-50 px-4 py-3"><p className="text-xs text-green-700">Accepted</p><p className="mt-1 text-2xl font-semibold text-green-900">{acceptedCount}</p></div>
-          <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3"><p className="text-xs text-red-700">Declined</p><p className="mt-1 text-2xl font-semibold text-red-900">{declinedCount}</p></div>
-        </div>
+        <GuestStats
+          className="lg:w-auto"
+          totalAttending={totalAttending}
+          sent={sentCount}
+          awaiting={awaitingCount}
+          pending={pendingCount}
+          accepted={acceptedCount}
+          declined={declinedCount}
+        />
       </div>
 
       <form onSubmit={addGuest} className="mt-8 flex flex-col gap-3 rounded-3xl border border-[#e4d4b5] bg-white/70 p-4 sm:flex-row sm:p-5">

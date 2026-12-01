@@ -2,6 +2,7 @@
 
 import { RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import GuestStats from "../_components/GuestStats";
 
 type GuestResponse = {
   guestId: string;
@@ -128,14 +129,15 @@ export default function RsvpManagementPage() {
         <p className="mt-8 rounded-3xl border border-[#e4d4b5] bg-white/70 p-8 text-center text-sm text-[#765f3e]">Loading responses...</p>
       ) : (
         <>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4"><p className="text-xs text-blue-700">Sent</p><p className="mt-1 text-2xl font-semibold text-blue-900">{sent}</p></div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4"><p className="text-xs text-slate-600">Awaiting response</p><p className="mt-1 text-2xl font-semibold text-slate-900">{awaiting.length}</p></div>
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p className="text-xs text-amber-700">Pending</p><p className="mt-1 text-2xl font-semibold text-amber-900">{pending.length}</p></div>
-            <div className="rounded-2xl border border-green-200 bg-green-50 p-4"><p className="text-xs text-green-700">Accepted</p><p className="mt-1 text-2xl font-semibold text-green-900">{accepted.length}</p></div>
-            <div className="rounded-2xl border border-red-200 bg-red-50 p-4"><p className="text-xs text-red-700">Declined</p><p className="mt-1 text-2xl font-semibold text-red-900">{declined.length}</p></div>
-            <div className="rounded-2xl border border-[#e4d4b5] bg-white/70 p-4"><p className="text-xs text-[#8c7655]">People attending</p><p className="mt-1 text-2xl font-semibold">{totalAccepted}</p></div>
-          </div>
+          <GuestStats
+            className="mt-7"
+            totalAttending={totalAccepted}
+            sent={sent}
+            awaiting={awaiting.length}
+            pending={pending.length}
+            accepted={accepted.length}
+            declined={declined.length}
+          />
           <div className="mt-7 grid gap-5 lg:grid-cols-2">
             {group("Awaiting response", awaiting, "Everyone has responded.")}
             {group("Pending", pending, "No guests have marked their response pending.")}
