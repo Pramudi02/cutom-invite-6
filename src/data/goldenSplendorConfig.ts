@@ -24,6 +24,7 @@ export interface GoldenSplendorConfig {
   timeLabel: string;
   dressCode?: string;
   venue?: string;
+  venueArea?: string;
   venueAddress?: string;
   coverTitle?: string;
   coverSubtitle?: string;
@@ -52,8 +53,9 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
   rsvpWhatsappNumber: "94768797007",
   timeLabel: "Monday, January 4, 2027 at 5:00 PM",
   dressCode: "",
-  venue: "Paradise Inn-Bolgoda ( Garden Area )",
-  venueAddress: "Paradise Inn-Bolgoda ( Garden Area )",
+  venue: "Paradise Inn, Bolgoda",
+  venueArea: "Garden Area",
+  venueAddress: "Paradise Inn, Bolgoda, Garden Area",
   mapUrl: "https://maps.app.goo.gl/KUgCGAHf21cGdgHv7",
   heroImage: "/golden-splendor/hero.webp",
   introVideoUrl: "/golden-splendor/envelope-open.mp4",
@@ -70,7 +72,7 @@ export const GOLDEN_SPLENDOR_CONFIG: GoldenSplendorConfig = {
     {
       title: "Poruwa ceremony",
       time: "5:31 PM",
-      location: "Paradise Inn-Bolgoda ( Garden Area )",
+      location: "Paradise Inn, Bolgoda, Garden Area",
       icon: "poruwa",
     },
   ],

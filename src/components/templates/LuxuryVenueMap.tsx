@@ -10,6 +10,7 @@ const DEFAULT_MAP_URL = "https://maps.app.goo.gl/KUgCGAHf21cGdgHv7";
 interface LuxuryVenueMapProps {
   location: string;
   venueName?: string;
+  venueSubtitle?: string;
   venueTitle?: string;
   dateLabel?: string;
   timeLabel?: string;
@@ -208,6 +209,7 @@ function CornerAccents({ color }: { color: string }) {
 export default function LuxuryVenueMap({
   location,
   venueName = location,
+  venueSubtitle,
   venueTitle = "Location & Directions",
   dateLabel,
   timeLabel,
@@ -276,6 +278,14 @@ export default function LuxuryVenueMap({
       >
         {venueName}
       </h3>
+      {venueSubtitle && (
+        <p
+          className="mt-1 text-sm sm:text-base italic"
+          style={{ color: t.subtitleColor, fontFamily: fontBody || fontHead }}
+        >
+          {venueSubtitle}
+        </p>
+      )}
 
       {/* Optional Date & Time line */}
       {(dateLabel || timeLabel) && (

@@ -4,7 +4,7 @@ import type { RsvpQuestion } from "@/data/weddingContent";
 import { ExtraRsvpFields } from "./ExtraRsvpFields";
 
 import React, { useState, useEffect } from "react";
-import { Clock, MapPin, Calendar, Send, Volume2, VolumeX, X } from "lucide-react";
+import { Clock, Calendar, Send, Volume2, VolumeX, X } from "lucide-react";
 import GuestPersonalization, { type PersonalizedGuestProps } from "./GuestPersonalization";
 import LuxuryVenueMap from "./LuxuryVenueMap";
 // import FeaturedWeddingSchedule from "./FeaturedWeddingSchedule";
@@ -30,6 +30,7 @@ interface GoldenSplendorProps extends PersonalizedGuestProps {
     rsvpDeadline?: string;
     contentMode?: "catalogue" | "customer";
     venue?: string;
+    venueArea?: string;
     venueAddress?: string;
     coupleNames: [string, string];
     coupleSubtitles?: [string, string];
@@ -418,9 +419,13 @@ export default function GoldenSplendor({
                 <Clock className="w-4 h-4 text-[#B8860B]" />
                 <span>{weddingTime}</span>
               </div>
-              <div className="flex items-center gap-2 text-[#241606] font-semibold text-base sm:text-lg">
-                <MapPin className="w-4 h-4 text-[#B8860B]" />
-                <span>{eventLocation}</span>
+              <div className="text-center text-[#241606] font-semibold text-base sm:text-lg">
+                <span>
+                  <span className="block">{eventLocation}</span>
+                  {config.venueArea?.trim() && (
+                    <span className="mt-1 block text-sm font-normal italic">{config.venueArea}</span>
+                  )}
+                </span>
               </div>
             </div>
 
@@ -498,8 +503,9 @@ export default function GoldenSplendor({
           {/* Location with Map Card */}
           <LuxuryVenueMap
             location={mapSearchLocation}
-            venueName="Paradise Inn-Bolgoda (Garden Area)"
-            venueTitle="Location Details"
+            venueName={config.venue?.trim() || eventLocation}
+            venueSubtitle={config.venueArea}
+            venueTitle="The Venue"
             theme="gold"
             fontHead={FONT_SERIF}
             mapUrl={config.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapSearchLocation)}`}
@@ -524,7 +530,7 @@ export default function GoldenSplendor({
                 </span>
               </div>
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.38em]" style={{ color: "#6B4E16", fontFamily: FONT_SERIF }}>
-                The Celebration
+                The Wedding Ceremony 
               </p>
               <h3 
                 className="mb-5 text-2xl font-bold sm:text-3xl"
@@ -584,7 +590,7 @@ export default function GoldenSplendor({
           <div className="text-center mb-10">
             <p className="mb-3 inline-flex items-center rounded-full border border-[#B8860B]/55 bg-[#FFF9E8]/90 px-4 py-1.5 text-[0.68rem] uppercase tracking-[0.32em] font-bold shadow-sm" style={{ color: "#6B4E16", fontFamily: FONT_HEAD }}>Captured Moments</p>
             <h2 className="text-3xl sm:text-4xl font-bold mt-2" style={{ color: "#3C2A10", fontFamily: FONT_HEAD, textShadow: HEADING_TEXT_SHADOW }}>
-              Moments in Gold
+              A Glimpse of Us
             </h2>
             <div className="mx-auto my-3 h-px w-20" style={{ background: "linear-gradient(90deg, transparent, rgba(197, 155, 39, 0.8), transparent)" }} />
           </div>

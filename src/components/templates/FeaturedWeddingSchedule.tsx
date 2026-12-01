@@ -124,7 +124,7 @@ export default function FeaturedWeddingSchedule({
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center sm:mb-12">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3em]" style={{ color: palette.accent, fontFamily: headingFont }}>
-            The Celebration
+            The Wedding Ceremony 
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl" style={headingStyle}>
             Schedule of Events
