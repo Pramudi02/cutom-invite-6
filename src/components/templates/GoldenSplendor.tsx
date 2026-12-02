@@ -471,20 +471,7 @@ export default function GoldenSplendor({
       {/* When & Where Section */}
       <section id="when-and-where" className="py-16 sm:py-20 px-4 relative z-10">
         <div className="mb-10 text-center sm:mb-14">
-          <p className="mb-3 inline-flex items-center rounded-full border border-[#B8860B]/55 bg-[#FFF9E8]/90 px-4 py-1.5 text-[0.68rem] uppercase tracking-[0.32em] font-bold shadow-sm" style={{ color: "#6B4E16", fontFamily: FONT_HEAD }}>
-            Date &amp; Venue
-          </p>
-          <h2 
-            className="mx-auto w-fit leading-tight text-3xl sm:text-4xl md:text-5xl font-bold"
-            style={{ 
-              color: "#3C2A10",
-              letterSpacing: "0.01em",
-              fontFamily: FONT_SERIF,
-              textShadow: HEADING_TEXT_SHADOW,
-            }}
-          >
-            When &amp; Where
-          </h2>
+          
           <div className="mt-4">
             <span className="inline-flex items-center justify-center gap-2" style={{ width: "200px" }} aria-hidden="true">
               <span className="h-1 w-1 shrink-0 rotate-45" style={{ background: "#B8860B" }} />
