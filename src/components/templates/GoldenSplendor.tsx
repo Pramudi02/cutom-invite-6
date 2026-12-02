@@ -273,7 +273,7 @@ export default function GoldenSplendor({
       )}
 
       {/* Hero Section */}
-      <section id="hero" className="relative flex flex-col items-stretch overflow-hidden px-4 pt-20 pb-16 min-h-[92svh] justify-center">
+      <section id="hero" className="relative flex flex-col items-stretch overflow-hidden px-4 pt-20 pb-4 min-h-[92svh] justify-center">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{ backgroundImage: "radial-gradient(72% 64% at 50% 46%, rgba(255, 250, 238, 0.95), rgba(250, 243, 227, 0.75) 46%, transparent 78%), radial-gradient(60% 46% at 50% 40%, rgba(245, 230, 195, 0.5), transparent 72%)" }} />
 
         <div className="relative z-20 w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center px-4 py-4">
@@ -469,24 +469,8 @@ export default function GoldenSplendor({
       /> */}
 
       {/* When & Where Section */}
-      <section id="when-and-where" className="py-16 sm:py-20 px-4 relative z-10">
-        <div className="mb-10 text-center sm:mb-14">
-          
-          <div className="mt-4">
-            <span className="inline-flex items-center justify-center gap-2" style={{ width: "200px" }} aria-hidden="true">
-              <span className="h-1 w-1 shrink-0 rotate-45" style={{ background: "#B8860B" }} />
-              <span className="h-px flex-1" style={{ background: "linear-gradient(90deg, transparent, rgba(197, 155, 39, 0.9))" }} />
-              <span className="relative grid h-3.5 w-3.5 shrink-0 rotate-45 place-items-center" style={{ border: "1px solid #B8860B", background: "rgba(255, 250, 238, 0.85)" }}>
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: "#B8860B" }} />
-              </span>
-              <span className="h-px flex-1" style={{ background: "linear-gradient(90deg, rgba(197, 155, 39, 0.9), transparent)" }} />
-              <span className="h-1 w-1 shrink-0 rotate-45" style={{ background: "#B8860B" }} />
-            </span>
-          </div>
-        </div>
-
-        
-<div className="mx-auto max-w-3xl flex flex-col gap-8" style={{ fontFamily: FONT_SERIF }}>
+      <section id="when-and-where" className="px-4 pt-0 pb-8 sm:pb-12 relative z-10">
+        <div className="mx-auto max-w-3xl flex flex-col gap-8" style={{ fontFamily: FONT_SERIF }}>
           {/* Location with Map Card */}
           <LuxuryVenueMap
             location={mapSearchLocation}
